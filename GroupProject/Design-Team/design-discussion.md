@@ -18,28 +18,27 @@
 - I'm not sure what's the type of this UML diagram, I see you have an actor there, I think the actor is for the use case diagram only, may need to double check during meeting.
 - Although I liked the idea of using draft methods for requirements completeness, I also think that it might be redundant as entering and cancellation of partially filled forms can be handled by the GUI implementation.
 - The methods can show the return types too
-# Design 2- Yingchi:
+# Design 2- Yingqi:
 ![Yingchi's Design](../Design-Individual/ychen3548/design.png)
 
+- ### Pros:
 
-### Pros:
-- You included the return type- that was good to remind me
-- I like how you added currentState to track where the user is in the app
-- It's very easy to understand! 	
-- I like that you have a CompareTable class
-- The class diagram is understandable and clear.
+  - The design shows the return type for each of the methods.
+  - Using `CurrentState` to keep track of the other classes.
+  - Ease of understanding.	
+  - Having a `ComparableTable` class.
+  - The class diagram is understandable and clear.
 
-### Cons:
-- getter & setter line - can remove or explicitly list the getters and setters
-- Could add the ranges for the attributes
-- I wasn't sure why there is a validity check for 401k match but not the other attributes that have ranges- might be more an error handling thing?
-- Shouldn't we have a multiplicity relationship for JobOffer to MainMenu?
-- I get the feeling that all of the classes are designed based on the GUI of the app. E.g. The CurrentJobDetails class is used to represent the first page/option in the main menu.
-- The requirement states: ""For instance, at this level of detail, you do not have to show any purely GUI-specific classes."""
-- It is not clear that at a time there could be at most one currentJob and more than one Job offers.
-- I think the 4 operations should be methods of the MainMenu and not the other classes.
-- Other classes should be designed for storing data alone and the operations can be offloaded to the MainMenu class which is the orchestrator of the app.
-- We can pass instances of the other classes as arguments to the MainMenu methods."
+  ### Cons:
+
+  - Getter & setter line - can remove or explicitly list the getters and setters
+  - Could add the ranges for the attributes
+  - There is a validity check for 401k match but not the other attributes that have ranges.
+  - Multiplicity relationship for JobOffer to MainMenu wasn't clear.
+  - All of the classes are designed based on the GUI of the app. E.g. The CurrentJobDetails class is used to represent the first page/option in the main menu.
+  - Franklin thinks the 4 operations should be methods of the MainMenu and not the other classes.
+  - Other classes should be designed for storing data alone and the operations can be offloaded to the MainMenu class which is the orchestrator of the app.
+  - Franklin think we can pass instances of the other classes as arguments to the MainMenu methods.
 
 # Design 3 - Franklin:
 ![Franklin's Design](../Design-Individual/fgeorge31/design.png)
