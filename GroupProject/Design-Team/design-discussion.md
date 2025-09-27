@@ -77,18 +77,18 @@
 
 # Team Design
 ![Team Design](design.png)
-We decided to use Franklin's design as our template. We discussed changing the format where he had CurrentJob and JobOffer as classes inheriting from
-the  `Job` class, but we ultimately decided to keep it, to provide for any changes in the way the CurrentJob and JobOffer are treated, as well as keeping 
-the cardinality clear. We changed the JobRanker class to be stereotyped as a utility. We changed the name of JobCompareUser to JobCompareAppController, a more
+We decided to use Franklin's design as our template. We discussed changing the format where he had `CurrentJob` and `JobOffer` as classes inheriting from
+the  `Job` class, but we ultimately decided to keep it, to provide for any changes in the way the `CurrentJob` and `JobOffer` are treated, as well as keeping 
+the cardinality clear. We changed the `JobRanker` class to be stereotyped as a utility. We changed the name of `JobCompareUser` to `JobCompareAppController`, a more
 wordy title, but that felt more descriptive of the purpose of the class. The User title was more general in case of more users down the road, but to stay in line
 with the requirements for the assignment, we felt that naming was better. 
-we changed the lines between the JobCompareAppController to be composition lines, as the controller is composed of 0-1 instances of
-CurrentJob and 0-many instances of JobOffer. We did the same for ComparisonWeights. 
-We updated RankedJob to have an aggregation relationship not just with Job, but with the controller. 
+we changed the relationship lines between the `JobCompareAppController` to be composition lines, as the controller is composed of 0-1 instances of
+`CurrentJob` and 0-many instances of `JobOffer`. We did the same for `ComparisonWeights`. 
+We updated `RankedJob` to have an aggregation relationship not just with `Job`, but with the controller. 
 
 
 # Summary
 We discussed the differences between types of diagrams thoroughly. Initially there was some disagreement about how to define a class diagram, but we settled it with
 a good conversation. There was also a learning curve with which type of relationships existed between the classes. We also debated
-the merits of the various utility classes we used. We discussed how to treat the JobRanker utility in context, and how inheritance worked there. We initially discussed
+the merits of the various utility classes we used. We discussed how to treat the `JobRanker` utility in context, and how inheritance worked there. We initially discussed
 using a realization relationship, then decided against it. 
