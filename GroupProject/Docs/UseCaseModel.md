@@ -4,7 +4,7 @@
 
 ## 1 Use Case Diagram
 
-![use case diagram](../Docs/images/use-case-diagram.png)
+![use case diagram](../Docs/images/use-case-2.png)
 
 ## 2 Use Case Descriptions
 
@@ -113,20 +113,6 @@ Comparison table is displayed to the user. The user is able to choose "compare a
 **Scenarios:**
 
 ![User picks two jobs → System loads their `RankedJob` data → Displays side-by-side table.](../Docs/images/compare-2-job.png)
-
----
-
-### Compute Job Score (System-side)
-
-**Requirement:** The system should be able to compute job score with weighted average over formula `AYS + AYB + (AYS * 401K / 100) + IS + AI + TR` and be able to adjust the salary and bonus with COL index.
-
-**Precondition:** job data and ComparisonWeights are available with valid numeric ranges.
-
-**Post-conditions:** The rankedJob is produced accurately.
-
-**Scenarios:**
-
-![System receives job + weights → Computes AYS/AYB using COL → Applies weighted average → Returns `RankedJob`.](../Docs/images/compute-job-score.png)
 
 ---
 
