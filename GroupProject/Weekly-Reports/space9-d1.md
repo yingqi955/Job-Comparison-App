@@ -8,3 +8,4 @@ My accomplishments for this deliverable:
 - Took notes on discussion and wrote up the design-discussion.md
 - Final submit on canvas
 - Created the project plan
+- Met with the team to discuss project plan and next steps
