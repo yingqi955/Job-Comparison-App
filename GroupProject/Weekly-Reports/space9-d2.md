@@ -1,0 +1,4 @@
+- Created the project plan
+- Met with the team to discuss project plan and next steps
+- Edited Test Plan
+- Final review and submit for D2
