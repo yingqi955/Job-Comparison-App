@@ -6,4 +6,8 @@ My accomplishments for this deliverable:
 - Organized the team meeting
 - Collaborated with the team on the design
 - Took notes on discussion and wrote up the design-discussion.md
-- Final submit on canvas
+- Final submit on canvas for D1
+- Created the project plan
+- Met with the team to discuss project plan and next steps
+- Edited Test Plan
+- Final review and submit for D2
