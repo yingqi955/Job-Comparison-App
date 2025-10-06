@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph.xml"
+    app:startDestination="@id/mainMenuFragment">
+
+    <fragment
+        android:id="@+id/mainMenuFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.MainMenuFragment"
+        android:label="Main Menu"
+        tools:layout="@layout/fragment_main_menu" >
+        <action
+            android:id="@+id/action_mainMenuFragment_to_currentJobFragment"
+            app:destination="@id/currentJobFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_jobOfferFragment"
+            app:destination="@id/jobOfferFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/currentJobFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.CurrentJobFragment"
+        android:label="Enter Current Job"
+        tools:layout="@layout/fragment_current_job" />
+    <fragment
+        android:id="@+id/jobOfferFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.JobOfferFragment"
+        android:label="Enter Job Offer"
+        tools:layout="@layout/fragment_job_offer" />
+</navigation>
