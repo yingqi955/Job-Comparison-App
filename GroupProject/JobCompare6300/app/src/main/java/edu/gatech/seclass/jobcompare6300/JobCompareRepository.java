@@ -62,7 +62,8 @@ public class JobCompareRepository {
     // writes
     public void insertJob(Job job) {
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> {
-            jobDao.insert(job);
+            Long id = jobDao.insert(job);
+            appStateDao.setLastJobOfferId(id);
         });
     }
 
