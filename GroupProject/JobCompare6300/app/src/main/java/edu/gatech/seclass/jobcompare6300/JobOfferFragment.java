@@ -125,6 +125,11 @@ public class JobOfferFragment extends Fragment {
             requireActivity().getOnBackPressedDispatcher().onBackPressed();
         });
 
+        // Adding Compare button functionality
+        jo_compare_button.setOnClickListener(v -> {
+            Toast.makeText(requireContext(), "Not yet implemented", Toast.LENGTH_SHORT).show(); //TODO
+        });
+
 
         return view;
     }
