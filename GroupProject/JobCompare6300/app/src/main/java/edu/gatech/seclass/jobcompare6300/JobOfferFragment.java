@@ -87,17 +87,17 @@ public class JobOfferFragment extends Fragment {
             }
 
             Job job = new Job();
-            job.title = jo_title.getText().toString();
-            job.company = jo_company.getText().toString();
-            job.city = jo_city.getText().toString();
-            job.state = jo_state.getText().toString();
-            job.costOfLivingIndex = Integer.parseInt(jo_col_index.getText().toString());
-            job.yearlySalary = Double.parseDouble(jo_yearly_salary.getText().toString());
-            job.yearlyBonus = Double.parseDouble(jo_yearly_bonus.getText().toString());
-            job.match401k = Double.parseDouble(jo_401k_match.getText().toString());
-            job.internetStipend = Double.parseDouble(jo_internet_stipend.getText().toString());
-            job.accidentInsurance = Double.parseDouble(jo_accident_insurance.getText().toString());
-            job.tuitionReimbursement = Double.parseDouble(jo_tuition_reimbursement.getText().toString());
+            job.title = jo_title.getText().toString().trim();
+            job.company = jo_company.getText().toString().trim();
+            job.city = jo_city.getText().toString().trim();
+            job.state = jo_state.getText().toString().trim();
+            job.costOfLivingIndex = Integer.parseInt(jo_col_index.getText().toString().trim());
+            job.yearlySalary = Double.parseDouble(jo_yearly_salary.getText().toString().trim());
+            job.yearlyBonus = Double.parseDouble(jo_yearly_bonus.getText().toString().trim());
+            job.match401k = Integer.parseInt(jo_401k_match.getText().toString().trim());
+            job.internetStipend = Double.parseDouble(jo_internet_stipend.getText().toString().trim());
+            job.accidentInsurance = Double.parseDouble(jo_accident_insurance.getText().toString().trim());
+            job.tuitionReimbursement = Double.parseDouble(jo_tuition_reimbursement.getText().toString().trim());
 
             jobViewModel.insertJob(job);
             Toast.makeText(requireContext(), "Added Job Offer", Toast.LENGTH_SHORT).show();
@@ -135,17 +135,200 @@ public class JobOfferFragment extends Fragment {
     }
 
     private boolean validateFormFields() {
-        String title = jo_title.getText().toString();
-        String company = jo_company.getText().toString();
-        boolean noErrorFlag = true;
+        // title
+        String title = jo_title.getText().toString().trim();
+        boolean okFlag = true;
         if(title.isEmpty()) {
             jo_title.setError("Title is required");
-            noErrorFlag = false;
+            okFlag = false;
+        } else {
+            jo_title.setError(null);
         }
+
+        // company
+        String company = jo_company.getText().toString().trim();
         if(company.isEmpty()) {
             jo_company.setError("Company is required");
-            noErrorFlag = false;
+            okFlag = false;
         }
-        return noErrorFlag;
+        else {
+            jo_company.setError(null);
+        }
+
+        // city
+        String city = jo_city.getText().toString().trim();
+        if(city.isEmpty()) {
+            jo_city.setError("City is required");
+            okFlag = false;
+        }
+        else {
+            jo_city.setError(null);
+        }
+
+        // state
+        String state = jo_state.getText().toString().trim();
+        if(state.isEmpty()) {
+            jo_state.setError("State is required");
+            okFlag = false;
+        }
+        else {
+            jo_state.setError(null);
+        }
+
+        // cost of living index
+        String colIndex = jo_col_index.getText().toString().trim();
+        if(colIndex.isEmpty()) {
+            jo_col_index.setError("Cost of living index is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                int colIndexInt = Integer.parseInt(colIndex);
+                if (colIndexInt < 1) {
+                    jo_col_index.setError("Cost of living index must be a positive integer (>= 1)");
+                    okFlag = false;
+                }
+                else {
+                    jo_col_index.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_col_index.setError("Cost of living index must be a number");
+                okFlag = false;
+            }
+        }
+
+        // yearly salary
+        String yearlySalary = jo_yearly_salary.getText().toString().trim();
+        if(yearlySalary.isEmpty()) {
+            jo_yearly_salary.setError("Yearly salary is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                double yearlySalaryDouble = Double.parseDouble(yearlySalary);
+                if (yearlySalaryDouble <= 0) {
+                    jo_yearly_salary.setError("Yearly salary must be greater than 0");
+                    okFlag = false;
+                }
+                else {
+                    jo_yearly_salary.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_yearly_salary.setError("Yearly salary must be a number");
+                okFlag = false;
+            }
+        }
+
+        // yearly bonus
+        String yearlyBonus = jo_yearly_bonus.getText().toString().trim();
+        if(yearlyBonus.isEmpty()) {
+            jo_yearly_bonus.setError("Yearly bonus is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                double yearlyBonusDouble = Double.parseDouble(yearlyBonus);
+                if (yearlyBonusDouble < 0) {
+                    jo_yearly_bonus.setError("Yearly bonus must be greater than or equal to 0");
+                    okFlag = false;
+                }
+                else {
+                    jo_yearly_bonus.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_yearly_bonus.setError("Yearly bonus must be a number");
+                okFlag = false;
+            }
+        }
+
+        // 401k match
+        String match401k = jo_401k_match.getText().toString().trim();
+        if(match401k.isEmpty()) {
+            jo_401k_match.setError("401K match is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                int match401kInt = Integer.parseInt(match401k);
+                if (match401kInt < 0 || match401kInt > 6) {
+                    jo_401k_match.setError("401K match must be between 0 and 6");
+                    okFlag = false;
+                }
+                else {
+                    jo_401k_match.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_401k_match.setError("401K match must be a number");
+                okFlag = false;
+            }
+        }
+
+        // internet stipend
+        String internetStipend = jo_internet_stipend.getText().toString().trim();
+        if(internetStipend.isEmpty()) {
+            jo_internet_stipend.setError("Internet stipend is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                double internetStipendDouble = Double.parseDouble(internetStipend);
+                if (internetStipendDouble < 0 || internetStipendDouble > 360) {
+                    jo_internet_stipend.setError("Internet stipend must be between 0 and 360");
+                    okFlag = false;
+                }
+                else {
+                    jo_internet_stipend.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_internet_stipend.setError("Internet stipend must be a number");
+                okFlag = false;
+            }
+        }
+
+        // accident insurance
+        String accidentInsurance = jo_accident_insurance.getText().toString().trim();
+        if(accidentInsurance.isEmpty()) {
+            jo_accident_insurance.setError("Accident insurance is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                double accidentInsuranceDouble = Double.parseDouble(accidentInsurance);
+                if (accidentInsuranceDouble < 0 || accidentInsuranceDouble > 50000) {
+                    jo_accident_insurance.setError("Accident insurance must be between 0 and 50000");
+                    okFlag = false;
+                }
+                else {
+                    jo_accident_insurance.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_accident_insurance.setError("Accident insurance must be a number");
+                okFlag = false;
+            }
+        }
+
+        // tuition reimbursement
+        String tuitionReimbursement = jo_tuition_reimbursement.getText().toString().trim();
+        if(tuitionReimbursement.isEmpty()) {
+            jo_tuition_reimbursement.setError("Tuition reimbursement is required");
+            okFlag = false;
+        }
+        else {
+            try {
+                double tuitionReimbursementDouble = Double.parseDouble(tuitionReimbursement);
+                if (tuitionReimbursementDouble < 0 || tuitionReimbursementDouble > 12000) {
+                    jo_tuition_reimbursement.setError("Tuition reimbursement must be between 0 and 12000");
+                    okFlag = false;
+                }
+                else {
+                    jo_tuition_reimbursement.setError(null);
+                }
+            } catch (NumberFormatException e) {
+                jo_tuition_reimbursement.setError("Tuition reimbursement must be a number");
+                okFlag = false;
+            }
+        }
+
+        return okFlag;
     }
 }
