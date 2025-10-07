@@ -33,7 +33,7 @@ public class Job {
     public Double yearlyBonus;
 
     @ColumnInfo(name = "match_401k")
-    public Double match401k;
+    public Integer match401k;
 
     @ColumnInfo(name = "internet_stipend")
     public Double internetStipend;
