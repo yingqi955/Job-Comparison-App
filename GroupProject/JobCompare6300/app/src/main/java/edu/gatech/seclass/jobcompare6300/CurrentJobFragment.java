@@ -71,6 +71,7 @@ public class CurrentJobFragment extends Fragment {
         jobViewModel.getCurrentJob().observe(getViewLifecycleOwner(), job -> {
             if(job == null) {
                 clearFormFields();
+                cj_save_button.setText("Save Current Job");
             }
             else {
                 cj_title.setText(job.title);
@@ -84,6 +85,8 @@ public class CurrentJobFragment extends Fragment {
                 cj_internet_stipend.setText(String.valueOf(job.internetStipend));
                 cj_accident_insurance.setText(String.valueOf(job.accidentInsurance));
                 cj_tuition_reimbursement.setText(String.valueOf(job.tuitionReimbursement));
+
+                cj_save_button.setText("Update Current Job");
             }
         });
 
