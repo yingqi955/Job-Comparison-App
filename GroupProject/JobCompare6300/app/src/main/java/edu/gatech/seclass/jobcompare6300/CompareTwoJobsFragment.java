@@ -12,6 +12,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.text.DecimalFormat;
+
 public class CompareTwoJobsFragment extends Fragment {
 
     private static final String ARG_JOB_ID_LEFT = "jobIDLeft";
@@ -21,6 +23,10 @@ public class CompareTwoJobsFragment extends Fragment {
     private Long jobIDLeft;
     private Long jobIDRight;
     private String sourceFragment;
+
+    private Job jobLeft;
+    private Job jobRight;
+    private Weights weights;
 
 
 
@@ -106,19 +112,73 @@ public class CompareTwoJobsFragment extends Fragment {
         sourceFragment = args.getSourceFragment();
 
         if(jobIDLeft != null && jobIDRight != null && sourceFragment != null) {
-            // TODO
+
             if(sourceFragment.equals("jobOfferFragment")) {
-                //TODO use viewmodel
                 cmpTblHeaderLeft.setText("Current Job");
                 cmpTblHeaderRight.setText("Last Saved Job Offer");
-
-                cmpTblTitleLeft.setText(String.valueOf(jobIDLeft));
-                cmpTblTitleRight.setText(String.valueOf(jobIDRight));
-
             }
             else {
-                //TODO
+                cmpTblHeaderLeft.setText("Job 1");
+                cmpTblHeaderRight.setText("Job 2");
             }
+
+            jobViewModel.getJobById(jobIDLeft).observe(getViewLifecycleOwner(), job -> {
+                jobLeft = job;
+                tryPopulateTable();
+            });
+
+            jobViewModel.getJobById(jobIDRight).observe(getViewLifecycleOwner(), job -> {
+                jobRight = job;
+                tryPopulateTable();
+            });
+
+            // TODO not yet implemented
+//            jobViewModel.getComparisonWeights().observe(getViewLifecycleOwner(), weights -> {
+//                this.weights = weights;
+//                tryPopulateTable();
+//            });
+            // TODO Testing
+            this.weights = new Weights(1,1,1,1,1,1);
         }
+    }
+
+    private void tryPopulateTable() {
+        if(jobLeft == null || jobRight == null || weights == null) {
+            return; //wait until all data is loaded
+        }
+
+        RankedJob rankedJobLeft = JobRanker.getRankedJob(jobLeft, weights);
+        RankedJob rankedJobRight = JobRanker.getRankedJob(jobRight, weights);
+
+
+        cmpTblTitleLeft.setText(rankedJobLeft.job.title);
+        cmpTblCompanyLeft.setText(rankedJobLeft.job.company);
+        cmpTblLocationLeft.setText(rankedJobLeft.job.city + ", " + rankedJobLeft.job.state);
+        cmpTblAysLeft.setText(withTwoDecimal(rankedJobLeft.adjustedYearlySalary));
+        cmpTblAybLeft.setText(withTwoDecimal(rankedJobLeft.adjustedYearlyBonus));
+        cmpTbl401kLeft.setText(String.valueOf(rankedJobLeft.job.match401k));
+        cmpTblIsLeft.setText(withTwoDecimal(rankedJobLeft.job.internetStipend));
+        cmpTblAiLeft.setText(withTwoDecimal(rankedJobLeft.job.accidentInsurance));
+        cmpTblTrLeft.setText(withTwoDecimal(rankedJobLeft.job.tuitionReimbursement));
+        cmpTblJsLeft.setText(withTwoDecimal(rankedJobLeft.jobScore));
+
+        cmpTblTitleRight.setText(rankedJobRight.job.title);
+        cmpTblCompanyRight.setText(rankedJobRight.job.company);
+        cmpTblLocationRight.setText(rankedJobRight.job.city + ", " + jobRight.state);
+        cmpTblAysRight.setText(withTwoDecimal(rankedJobRight.adjustedYearlySalary));
+        cmpTblAybRight.setText(withTwoDecimal(rankedJobRight.adjustedYearlyBonus));
+        cmpTbl401kRight.setText(String.valueOf(rankedJobRight.job.match401k));
+        cmpTblIsRight.setText(withTwoDecimal(rankedJobRight.job.internetStipend));
+        cmpTblAiRight.setText(withTwoDecimal(rankedJobRight.job.accidentInsurance));
+        cmpTblTrRight.setText(withTwoDecimal(rankedJobRight.job.tuitionReimbursement));
+        cmpTblJsRight.setText(withTwoDecimal(rankedJobRight.jobScore));
+
+
+
+    }
+
+    private String withTwoDecimal(Double value) {
+        DecimalFormat decimalFormat = new DecimalFormat("#.##");
+        return decimalFormat.format(value);
     }
 }
