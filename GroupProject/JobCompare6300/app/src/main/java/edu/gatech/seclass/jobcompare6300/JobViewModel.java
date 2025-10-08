@@ -20,6 +20,10 @@ public class JobViewModel extends AndroidViewModel {
     public LiveData<Job> getCurrentJob() {
         return repository.getCurrentJob();
     }
+
+    public LiveData<Weights> getCurrentWeights() {
+        return repository.getCurrentWeights();
+    }
     public LiveData<List<Job>> getJobOffers() {
         return repository.getJobOffers();
     }

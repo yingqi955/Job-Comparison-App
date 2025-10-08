@@ -10,13 +10,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @Database(
-        entities = {Job.class, AppState.class},
+        entities = {Job.class, AppState.class, Weights.class},
         version = 1,
         exportSchema = false
 )
 public abstract class JobCompareRoomDatabase extends RoomDatabase {
 
     public abstract JobDAO jobDao();
+
+    public abstract WeightsDAO weightsDao();
+
     public abstract AppStateDAO appStateDao();
 
     private static volatile JobCompareRoomDatabase INSTANCE;
