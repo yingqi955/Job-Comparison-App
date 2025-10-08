@@ -56,6 +56,14 @@ public class JobViewModel extends AndroidViewModel {
         repository.clearCurrentJob();
     }
 
+    public LiveData<Long> getCurrentJobId() {
+        return repository.getCurrentJobId();
+    }
+
+    public LiveData<Long> getLastSavedOfferId() {
+        return repository.getLastJobOfferId();
+    }
+
 
 
 }
