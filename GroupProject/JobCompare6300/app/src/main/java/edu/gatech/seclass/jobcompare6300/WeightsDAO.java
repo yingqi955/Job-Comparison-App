@@ -14,17 +14,21 @@ import java.util.List;
 @Dao
 public interface WeightsDAO {
     //add constraints
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    Long insert(Weights weights);
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void insertorUpdate(Weights weights);
 
     @Delete
     void delete(Weights weights);
 
-    @Update
-    void update(Weights weights);
+    @Query("SELECT * FROM weights_table WHERE weights_id = 1")
+    LiveData<Weights> getWeights();
 
-    @Query("DELETE FROM weights_table")
-    void deleteAll();
+
+//    @Update
+//    void update(Weights weights);
+
+//    @Query("DELETE FROM weights_table")
+//    void deleteAll();
 
 //    @Query("SELECT * FROM jobs ORDER BY job_id DESC")
 //    LiveData<List<Job>> getAll();

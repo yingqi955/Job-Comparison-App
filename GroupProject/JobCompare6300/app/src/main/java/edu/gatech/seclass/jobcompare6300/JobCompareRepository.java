@@ -10,15 +10,14 @@ import java.util.List;
 public class JobCompareRepository {
 
     private final JobDAO jobDao;
-
     private final WeightsDAO weightsDao;
     private final AppStateDAO appStateDao;
 
     private final LiveData<Job> currentJob;
     private final LiveData<List<Job>> jobOffers;
     private final LiveData<Weights> currentWeights;
-
-    private final LiveData<Boolean> canCompare;
+    private final LiveData<AppState> liveAppState;
+//    private final LiveData<Boolean> canCompare;
 
     private final MediatorLiveData<Boolean> canCompare = new MediatorLiveData<>();
 
@@ -30,8 +29,8 @@ public class JobCompareRepository {
         this.currentJob = jobDao.getCurrentJob();
         this.jobOffers = jobDao.getJobOffers();
         //need this for weights
-        this.currentWeights = weightsDao.getCurrentWeights();
-
+        this.weightsDao = db.weightsDao();
+        this.currentWeights = weightsDao.getWeights();
         this.liveAppState = appStateDao.getLive();
 
         canCompare.setValue(false);

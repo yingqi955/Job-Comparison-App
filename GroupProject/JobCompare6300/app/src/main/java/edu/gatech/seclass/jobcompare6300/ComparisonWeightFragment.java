@@ -31,6 +31,7 @@ public class ComparisonWeightFragment extends Fragment {
     public ComparisonWeightFragment() {
         //empty constructor
     }
+
     @Override //restores the UI state if the activity is recreated.
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,24 +57,10 @@ public class ComparisonWeightFragment extends Fragment {
 
         // Clearing the text fields or setting them to the current job
         // need to do this but I need to get current weights
-        jobViewModel.getCurrentWeights().observe(getViewLifecycleOwner(), weights -> {
-            if(weights == null) {
-                clearFormFields();
-            }
-            else {
-                cj_title.setText(job.title);
-                cj_company.setText(job.company);
-                cj_city.setText(job.city);
-                cj_state.setText(job.state);
-                cj_col_index.setText(String.valueOf(job.costOfLivingIndex));
-                cj_yearly_salary.setText(String.valueOf(job.yearlySalary));
-                cj_yearly_bonus.setText(String.valueOf(job.yearlyBonus));
-                cj_401k_match.setText(String.valueOf(job.match401k));
-                cj_internet_stipend.setText(String.valueOf(job.internetStipend));
-                cj_accident_insurance.setText(String.valueOf(job.accidentInsurance));
-                cj_tuition_reimbursement.setText(String.valueOf(job.tuitionReimbursement));
-            }
+    return view;
     }
+    //TODO add input validation
+}
 
 
 

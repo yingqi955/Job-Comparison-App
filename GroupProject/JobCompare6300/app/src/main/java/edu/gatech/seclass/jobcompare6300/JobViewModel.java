@@ -24,6 +24,7 @@ public class JobViewModel extends AndroidViewModel {
     public LiveData<Weights> getCurrentWeights() {
         return repository.getCurrentWeights();
     }
+    //add update weights functionality
     public LiveData<List<Job>> getJobOffers() {
         return repository.getJobOffers();
     }

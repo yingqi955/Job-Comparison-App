@@ -5,9 +5,9 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "weights_table")
 public class Weights {
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey
     @ColumnInfo(name = "weights_id")
-    public Long weightID;
+    public int weightsID = 1;
     @ColumnInfo(name = "salary_weight")
     public int salaryWeight;
 
