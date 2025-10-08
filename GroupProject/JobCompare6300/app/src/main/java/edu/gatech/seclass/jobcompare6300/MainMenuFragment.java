@@ -15,6 +15,7 @@ public class MainMenuFragment extends Fragment {
 
     Button mm_current_job_button;
     Button mm_job_offer_button;
+    Button mm_comparison_weights_button;
 
     public MainMenuFragment() {
         // Required empty public constructor
@@ -33,14 +34,23 @@ public class MainMenuFragment extends Fragment {
 
         mm_current_job_button = view.findViewById(R.id.mm_current_job_button);
         mm_job_offer_button = view.findViewById(R.id.mm_job_offer_button);
+        mm_comparison_weights_button = view.findViewById(R.id.mm_comparison_weights_button);
+
+
 
         mm_current_job_button.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_currentJobFragment);
         });
 
+        mm_comparison_weights_button.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_comparisonWeightFragment);
+        });
+
+
         mm_job_offer_button.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_jobOfferFragment);
         });
+
 
         return view;
     }

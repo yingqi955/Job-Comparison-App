@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_mainMenuFragment_to_jobOfferFragment"
             app:destination="@id/jobOfferFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_comparisonWeightFragment"
+            app:destination="@id/comparisonWeightFragment" />
     </fragment>
     <fragment
         android:id="@+id/currentJobFragment"
@@ -27,4 +30,9 @@
         android:name="edu.gatech.seclass.jobcompare6300.JobOfferFragment"
         android:label="Enter Job Offer"
         tools:layout="@layout/fragment_job_offer" />
+    <fragment
+        android:id="@+id/comparisonWeightFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.ComparisonWeightFragment"
+        android:label="Edit Comparison Weights"
+        tools:layout="@layout/fragment_comparison_weight" />
 </navigation>
