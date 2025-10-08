@@ -19,6 +19,12 @@ public interface AppStateDAO {
     @Query("SELECT * FROM app_state WHERE app_id = 1 LIMIT 1")
     LiveData<AppState> getLive();
 
+    @Query("SELECT current_job_id FROM app_state WHERE app_id = 1 LIMIT 1")
+    LiveData<Long> getCurrentJobId();
+
+    @Query("SELECT last_job_offer_id FROM app_state WHERE app_id = 1 LIMIT 1")
+    LiveData<Long> getLastJobOfferId();
+
     @Query("SELECT * FROM app_state WHERE app_id = 1 LIMIT 1")
     AppState getBlocking();
 

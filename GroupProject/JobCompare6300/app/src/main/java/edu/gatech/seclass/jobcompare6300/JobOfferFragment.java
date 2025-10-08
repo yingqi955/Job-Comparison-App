@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,6 +36,10 @@ public class JobOfferFragment extends Fragment {
 
     private boolean isAddMode = true;
 
+    // Cache latest job IDs from LiveData
+    private Long latestCurrentJobId;
+    private Long latestLastSavedOfferId;
+
     public JobOfferFragment() {
         // Required empty public constructor
     }
@@ -51,6 +56,14 @@ public class JobOfferFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_job_offer, container, false);
 
         jobViewModel = new ViewModelProvider(requireActivity()).get(JobViewModel.class);
+
+        jobViewModel.getCurrentJobId().observe(getViewLifecycleOwner(), currentJobId -> {
+            latestCurrentJobId = currentJobId;
+        });
+
+        jobViewModel.getLastSavedOfferId().observe(getViewLifecycleOwner(), lastSavedOfferId -> {
+            latestLastSavedOfferId = lastSavedOfferId;
+        });
 
         jo_title = view.findViewById(R.id.jo_title_edittext);
         jo_company = view.findViewById(R.id.jo_company_edittext);
@@ -127,7 +140,17 @@ public class JobOfferFragment extends Fragment {
 
         // Adding Compare button functionality
         jo_compare_button.setOnClickListener(v -> {
-            Toast.makeText(requireContext(), "Not yet implemented", Toast.LENGTH_SHORT).show(); //TODO
+            Long currentJobId = latestCurrentJobId;
+            Long lastSavedOfferId = latestLastSavedOfferId;
+            if(currentJobId != null && lastSavedOfferId != null) {
+                JobOfferFragmentDirections.ActionJobOfferFragmentToCompareTwoJobsFragment action =
+                        JobOfferFragmentDirections.actionJobOfferFragmentToCompareTwoJobsFragment(
+                                currentJobId,
+                                lastSavedOfferId,
+                                "jobOfferFragment"
+                        );
+                NavHostFragment.findNavController(JobOfferFragment.this).navigate(action);
+            }
         });
 
 

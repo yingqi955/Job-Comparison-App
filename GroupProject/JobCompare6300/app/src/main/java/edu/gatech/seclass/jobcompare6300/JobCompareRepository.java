@@ -101,6 +101,10 @@ public class JobCompareRepository {
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> appStateDao.setCurrentJobId(null));
     }
 
+    public LiveData<Long> getCurrentJobId() { return appStateDao.getCurrentJobId(); }
+    public LiveData<Long> getLastJobOfferId() { return appStateDao.getLastJobOfferId(); }
+
+
 
 
 
