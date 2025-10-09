@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -33,6 +34,12 @@ public class JobOfferFragment extends Fragment {
     Button jo_add_button;
     Button jo_compare_button;
 
+    private boolean isAddMode = true;
+
+    // Cache latest job IDs from LiveData
+    private Long latestCurrentJobId;
+    private Long latestLastSavedOfferId;
+
     public JobOfferFragment() {
         // Required empty public constructor
     }
@@ -49,6 +56,14 @@ public class JobOfferFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_job_offer, container, false);
 
         jobViewModel = new ViewModelProvider(requireActivity()).get(JobViewModel.class);
+
+        jobViewModel.getCurrentJobId().observe(getViewLifecycleOwner(), currentJobId -> {
+            latestCurrentJobId = currentJobId;
+        });
+
+        jobViewModel.getLastSavedOfferId().observe(getViewLifecycleOwner(), lastSavedOfferId -> {
+            latestLastSavedOfferId = lastSavedOfferId;
+        });
 
         jo_title = view.findViewById(R.id.jo_title_edittext);
         jo_company = view.findViewById(R.id.jo_company_edittext);
@@ -67,6 +82,8 @@ public class JobOfferFragment extends Fragment {
         jo_add_button = view.findViewById(R.id.jo_add_button);
         jo_compare_button = view.findViewById(R.id.jo_compare_button);
 
+        jo_add_button.setText("Add Job Offer");
+
         // Clearing the text fields
         clearFormFields();
 
@@ -81,27 +98,37 @@ public class JobOfferFragment extends Fragment {
 
         // Adding Add Job Offer button functionality
         jo_add_button.setOnClickListener(v -> {
-            if(!validateFormFields()) {
-                Toast.makeText(requireContext(), "Please enter correct information", Toast.LENGTH_SHORT).show();
-                return;
+            if(isAddMode) {
+                if (!validateFormFields()) {
+                    Toast.makeText(requireContext(), "Please enter correct information", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                Job job = new Job();
+                job.title = jo_title.getText().toString().trim();
+                job.company = jo_company.getText().toString().trim();
+                job.city = jo_city.getText().toString().trim();
+                job.state = jo_state.getText().toString().trim();
+                job.costOfLivingIndex = Integer.parseInt(jo_col_index.getText().toString().trim());
+                job.yearlySalary = Double.parseDouble(jo_yearly_salary.getText().toString().trim());
+                job.yearlyBonus = Double.parseDouble(jo_yearly_bonus.getText().toString().trim());
+                job.match401k = Integer.parseInt(jo_401k_match.getText().toString().trim());
+                job.internetStipend = Double.parseDouble(jo_internet_stipend.getText().toString().trim());
+                job.accidentInsurance = Double.parseDouble(jo_accident_insurance.getText().toString().trim());
+                job.tuitionReimbursement = Double.parseDouble(jo_tuition_reimbursement.getText().toString().trim());
+
+                jobViewModel.insertJob(job);
+                Toast.makeText(requireContext(), "Added Job Offer", Toast.LENGTH_SHORT).show();
+                isAddMode = false;
+                jo_add_button.setText("Add Another Job Offer");
             }
-
-            Job job = new Job();
-            job.title = jo_title.getText().toString().trim();
-            job.company = jo_company.getText().toString().trim();
-            job.city = jo_city.getText().toString().trim();
-            job.state = jo_state.getText().toString().trim();
-            job.costOfLivingIndex = Integer.parseInt(jo_col_index.getText().toString().trim());
-            job.yearlySalary = Double.parseDouble(jo_yearly_salary.getText().toString().trim());
-            job.yearlyBonus = Double.parseDouble(jo_yearly_bonus.getText().toString().trim());
-            job.match401k = Integer.parseInt(jo_401k_match.getText().toString().trim());
-            job.internetStipend = Double.parseDouble(jo_internet_stipend.getText().toString().trim());
-            job.accidentInsurance = Double.parseDouble(jo_accident_insurance.getText().toString().trim());
-            job.tuitionReimbursement = Double.parseDouble(jo_tuition_reimbursement.getText().toString().trim());
-
-            jobViewModel.insertJob(job);
-            Toast.makeText(requireContext(), "Added Job Offer", Toast.LENGTH_SHORT).show();
-//            requireActivity().getOnBackPressedDispatcher().onBackPressed(); //TODO
+            else {
+                clearFormFields();
+                jo_title.requestFocus();
+                Toast.makeText(requireContext(),"Cleared fields. Enter new job offer", Toast.LENGTH_SHORT).show();
+                isAddMode = true;
+                jo_add_button.setText("Add Job Offer");
+            }
 
         });
 
@@ -109,6 +136,21 @@ public class JobOfferFragment extends Fragment {
         jo_cancel_button.setOnClickListener(v -> {
             Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
             requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        });
+
+        // Adding Compare button functionality
+        jo_compare_button.setOnClickListener(v -> {
+            Long currentJobId = latestCurrentJobId;
+            Long lastSavedOfferId = latestLastSavedOfferId;
+            if(currentJobId != null && lastSavedOfferId != null) {
+                JobOfferFragmentDirections.ActionJobOfferFragmentToCompareTwoJobsFragment action =
+                        JobOfferFragmentDirections.actionJobOfferFragmentToCompareTwoJobsFragment(
+                                currentJobId,
+                                lastSavedOfferId,
+                                "jobOfferFragment"
+                        );
+                NavHostFragment.findNavController(JobOfferFragment.this).navigate(action);
+            }
         });
 
 

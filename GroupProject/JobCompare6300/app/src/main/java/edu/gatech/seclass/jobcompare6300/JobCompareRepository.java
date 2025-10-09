@@ -70,7 +70,8 @@ public class JobCompareRepository {
     // writes
     public void insertJob(Job job) {
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> {
-            jobDao.insert(job);
+            Long id = jobDao.insert(job);
+            appStateDao.setLastJobOfferId(id);
         });
     }
 
@@ -107,6 +108,10 @@ public class JobCompareRepository {
     public void clearCurrentJob() {
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> appStateDao.setCurrentJobId(null));
     }
+
+    public LiveData<Long> getCurrentJobId() { return appStateDao.getCurrentJobId(); }
+    public LiveData<Long> getLastJobOfferId() { return appStateDao.getLastJobOfferId(); }
+
 
 
     public void saveCurrentWeights(Weights weights) {

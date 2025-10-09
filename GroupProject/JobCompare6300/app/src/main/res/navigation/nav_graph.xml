@@ -29,7 +29,26 @@
         android:id="@+id/jobOfferFragment"
         android:name="edu.gatech.seclass.jobcompare6300.JobOfferFragment"
         android:label="Enter Job Offer"
-        tools:layout="@layout/fragment_job_offer" />
+        tools:layout="@layout/fragment_job_offer" >
+        <action
+            android:id="@+id/action_jobOfferFragment_to_compareTwoJobsFragment"
+            app:destination="@id/compareTwoJobsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/compareTwoJobsFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.CompareTwoJobsFragment"
+        android:label="Job Comparison Results"
+        tools:layout="@layout/fragment_compare_two_jobs">
+        <argument
+            android:name="jobIdLeft"
+            app:argType="long" />
+        <argument
+            android:name="jobIdRight"
+            app:argType="long" />
+        <argument
+            android:name="sourceFragment"
+            app:argType="string" />
+    </fragment>
     <fragment
         android:id="@+id/comparisonWeightFragment"
         android:name="edu.gatech.seclass.jobcompare6300.ComparisonWeightFragment"
