@@ -114,38 +114,30 @@ public class CompareTwoJobsFragment extends Fragment {
         if(jobIDLeft != null && jobIDRight != null && sourceFragment != null) {
 
             if(sourceFragment.equals("jobOfferFragment")) {
+                // if this fragment is loaded from the job offer fragment
                 cmpTblHeaderLeft.setText("Current Job");
                 cmpTblHeaderRight.setText("Last Saved Job Offer");
             }
             else {
+                // if this fragment is loaded from any other fragment
                 cmpTblHeaderLeft.setText("Job 1");
                 cmpTblHeaderRight.setText("Job 2");
             }
 
             jobViewModel.getJobById(jobIDLeft).observe(getViewLifecycleOwner(), job -> {
-                jobLeft = job;
+                this.jobLeft = job;
                 tryPopulateTable();
             });
 
             jobViewModel.getJobById(jobIDRight).observe(getViewLifecycleOwner(), job -> {
-                jobRight = job;
+                this.jobRight = job;
                 tryPopulateTable();
             });
 
-            // TODO not yet implemented
-//            jobViewModel.getComparisonWeights().observe(getViewLifecycleOwner(), weights -> {
-//                this.weights = weights;
-//                tryPopulateTable();
-//            });
-            // TODO Testing
-            this.weights = new Weights();
-            this.weights.yearlySalaryWeight = 1;
-            this.weights.yearlyBonusWeight = 1;
-            this.weights.match401kWeight = 1;
-            this.weights.internetStipendWeight = 1;
-            this.weights.accidentInsuranceWeight = 1;
-            this.weights.tuitionReimbursementWeight = 1;
-
+            jobViewModel.getCurrentWeights().observe(getViewLifecycleOwner(), weights -> {
+                this.weights = weights;
+                tryPopulateTable();
+            });
         }
     }
 

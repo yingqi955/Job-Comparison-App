@@ -35,6 +35,7 @@ public class JobCompareRepository {
         canCompare.setValue(false);
         canCompare.addSource(currentJob, job -> updateCanCompare());
         canCompare.addSource(jobOffers, jobs -> updateCanCompare());
+        canCompare.addSource(currentWeights, weights -> updateCanCompare());
 
 
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> {
@@ -46,7 +47,9 @@ public class JobCompareRepository {
     private void updateCanCompare() {
         Job j = currentJob.getValue();
         List<Job> offers = jobOffers.getValue();
-        boolean enabled = (j != null) && (offers != null && !offers.isEmpty());
+        Weights w = currentWeights.getValue();
+
+        boolean enabled = (j != null) && (offers != null && !offers.isEmpty()) && (w != null);
         Boolean prev = canCompare.getValue();
         if (prev == null || prev != enabled) {
             canCompare.setValue(enabled);

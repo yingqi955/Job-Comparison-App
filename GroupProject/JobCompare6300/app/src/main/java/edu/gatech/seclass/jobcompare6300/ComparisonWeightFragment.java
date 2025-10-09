@@ -2,9 +2,6 @@ package edu.gatech.seclass.jobcompare6300;
 
 import android.os.Bundle;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -57,18 +54,20 @@ public class ComparisonWeightFragment extends Fragment {
 
         //clear text fields or set to current weights
         jobViewModel.getCurrentWeights().observe(getViewLifecycleOwner(), weights -> {
-            if(weights != null) {
+            if(weights == null) {
+                cw_save_button.setText("Save Weights");
+            }
+            else {
                 cw_salary_weight.setText(String.valueOf(weights.yearlySalaryWeight));
                 cw_bonus_weight.setText(String.valueOf(weights.yearlyBonusWeight));
                 cw_match401k_weight.setText(String.valueOf(weights.match401kWeight));
                 cw_internet_stipend_weight.setText(String.valueOf(weights.internetStipendWeight));
                 cw_accident_insurance_weight.setText(String.valueOf(weights.accidentInsuranceWeight));
                 cw_tuition_reimbursement_weight.setText(String.valueOf(weights.tuitionReimbursementWeight));
+
+                cw_save_button.setText("Update Weights");
             }
-
-
-
-            });
+        });
 
 
         //save button functionality
@@ -181,7 +180,6 @@ public class ComparisonWeightFragment extends Fragment {
     return okFlag;
 
     }
-    //TODO add input validation
 }
 
 
