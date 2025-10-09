@@ -58,8 +58,8 @@ public class ComparisonWeightFragment extends Fragment {
         //clear text fields or set to current weights
         jobViewModel.getCurrentWeights().observe(getViewLifecycleOwner(), weights -> {
             if(weights != null) {
-                cw_salary_weight.setText(String.valueOf(weights.salaryWeight));
-                cw_bonus_weight.setText(String.valueOf(weights.bonusWeight));
+                cw_salary_weight.setText(String.valueOf(weights.yearlySalaryWeight));
+                cw_bonus_weight.setText(String.valueOf(weights.yearlyBonusWeight));
                 cw_match401k_weight.setText(String.valueOf(weights.match401kWeight));
                 cw_internet_stipend_weight.setText(String.valueOf(weights.internetStipendWeight));
                 cw_accident_insurance_weight.setText(String.valueOf(weights.accidentInsuranceWeight));
@@ -79,8 +79,8 @@ public class ComparisonWeightFragment extends Fragment {
             }
 
             Weights weights = new Weights();
-            weights.salaryWeight = Integer.parseInt(cw_salary_weight.getText().toString().trim());
-            weights.bonusWeight = Integer.parseInt(cw_bonus_weight.getText().toString().trim());
+            weights.yearlySalaryWeight = Integer.parseInt(cw_salary_weight.getText().toString().trim());
+            weights.yearlyBonusWeight = Integer.parseInt(cw_bonus_weight.getText().toString().trim());
             weights.match401kWeight = Integer.parseInt(cw_match401k_weight.getText().toString().trim());
             weights.internetStipendWeight = Integer.parseInt(cw_internet_stipend_weight.getText().toString().trim());
             weights.accidentInsuranceWeight = Integer.parseInt(cw_accident_insurance_weight.getText().toString().trim());

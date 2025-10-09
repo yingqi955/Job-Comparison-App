@@ -28,16 +28,11 @@ public class Weights {
     @ColumnInfo(name = "tuition_reimbursement_weight")
     public int tuitionReimbursementWeight;
 
-    public Weights(int yearlySalaryWeight, int yearlyBonusWeight, int match401kWeight, int internetStipendWeight, int accidentInsuranceWeight, int tuitionReimbursementWeight) {
-        this.yearlySalaryWeight = yearlySalaryWeight;
-        this.yearlyBonusWeight = yearlyBonusWeight;
-        this.match401kWeight = match401kWeight;
-        this.internetStipendWeight = internetStipendWeight;
-        this.accidentInsuranceWeight = accidentInsuranceWeight;
-        this.tuitionReimbursementWeight = tuitionReimbursementWeight;
+    public Weights() {
     }
 
     public Weights(Weights otherWeights) {
+        this.weightsID = otherWeights.weightsID;
         this.yearlySalaryWeight = otherWeights.yearlySalaryWeight;
         this.yearlyBonusWeight = otherWeights.yearlyBonusWeight;
         this.match401kWeight = otherWeights.match401kWeight;

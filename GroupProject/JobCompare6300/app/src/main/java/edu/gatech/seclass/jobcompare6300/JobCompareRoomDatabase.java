@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 
 @Database(
         entities = {Job.class, AppState.class, Weights.class},
-        version = 2,
+        version = 1,
         exportSchema = false
 )
 public abstract class JobCompareRoomDatabase extends RoomDatabase {
@@ -34,7 +34,6 @@ public abstract class JobCompareRoomDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                             JobCompareRoomDatabase.class, "job_compare_database")
-                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }

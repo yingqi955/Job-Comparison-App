@@ -138,7 +138,14 @@ public class CompareTwoJobsFragment extends Fragment {
 //                tryPopulateTable();
 //            });
             // TODO Testing
-            this.weights = new Weights(1,1,1,1,1,1);
+            this.weights = new Weights();
+            this.weights.yearlySalaryWeight = 1;
+            this.weights.yearlyBonusWeight = 1;
+            this.weights.match401kWeight = 1;
+            this.weights.internetStipendWeight = 1;
+            this.weights.accidentInsuranceWeight = 1;
+            this.weights.tuitionReimbursementWeight = 1;
+
         }
     }
 

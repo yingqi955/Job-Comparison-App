@@ -17,7 +17,6 @@ public class JobCompareRepository {
     private final LiveData<List<Job>> jobOffers;
     private final LiveData<Weights> currentWeights;
     private final LiveData<AppState> liveAppState;
-//    private final LiveData<Boolean> canCompare;
 
     private final MediatorLiveData<Boolean> canCompare = new MediatorLiveData<>();
 

@@ -51,7 +51,6 @@ public class MainMenuFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_jobOfferFragment);
         });
 
-
         return view;
     }
 }
