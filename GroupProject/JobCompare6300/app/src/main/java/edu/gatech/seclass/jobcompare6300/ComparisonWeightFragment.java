@@ -55,9 +55,131 @@ public class ComparisonWeightFragment extends Fragment {
         cw_cancel_button = view.findViewById(R.id.cw_cancel_button);
         cw_save_button = view.findViewById(R.id.cw_save_button);
 
+        //clear text fields or set to current weights
+        jobViewModel.getCurrentWeights().observe(getViewLifecycleOwner(), weights -> {
+            if(weights != null) {
+                cw_salary_weight.setText(String.valueOf(weights.salaryWeight));
+                cw_bonus_weight.setText(String.valueOf(weights.bonusWeight));
+                cw_match401k_weight.setText(String.valueOf(weights.match401kWeight));
+                cw_internet_stipend_weight.setText(String.valueOf(weights.internetStipendWeight));
+                cw_accident_insurance_weight.setText(String.valueOf(weights.accidentInsuranceWeight));
+                cw_tuition_reimbursement_weight.setText(String.valueOf(weights.tuitionReimbursementWeight));
+            }
+
+
+
+            });
+
+
+        //save button functionality
+        cw_save_button.setOnClickListener(v -> {
+            if(!validateWeightFields()) {
+                Toast.makeText(requireContext(), "Weights must be 0-9", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Weights weights = new Weights();
+            weights.salaryWeight = Integer.parseInt(cw_salary_weight.getText().toString().trim());
+            weights.bonusWeight = Integer.parseInt(cw_bonus_weight.getText().toString().trim());
+            weights.match401kWeight = Integer.parseInt(cw_match401k_weight.getText().toString().trim());
+            weights.internetStipendWeight = Integer.parseInt(cw_internet_stipend_weight.getText().toString().trim());
+            weights.accidentInsuranceWeight = Integer.parseInt(cw_accident_insurance_weight.getText().toString().trim());
+            weights.tuitionReimbursementWeight = Integer.parseInt(cw_tuition_reimbursement_weight.getText().toString().trim());
+
+            jobViewModel.saveCurrentWeights(weights);
+            Toast.makeText(requireContext(), "Weights saved", Toast.LENGTH_SHORT).show();
+            requireActivity().getOnBackPressedDispatcher().onBackPressed(); // return to main menu
+
+                });
         // Clearing the text fields or setting them to the current job
         // need to do this but I need to get current weights
     return view;
+    }
+    private boolean validateWeightFields(){
+        boolean okFlag = true;
+        try{
+            int salaryWeight = Integer.parseInt(cw_salary_weight.getText().toString().trim());
+
+            if (salaryWeight < 0 || salaryWeight > 9) {
+                cw_salary_weight.setError("Salary weight must be between 0 and 9");
+                okFlag = false;
+            } else {
+                cw_salary_weight.setError(null);
+            }
+        }catch (NumberFormatException e) {
+        System.out.println("Must be an integer 0-9");
+        okFlag = false;
+        }
+        try{
+            int bonusWeight = Integer.parseInt(cw_bonus_weight.getText().toString().trim());
+
+            if (bonusWeight < 0 || bonusWeight > 9) {
+                cw_bonus_weight.setError("Bonus weight must be between 0 and 9");
+                okFlag = false;
+            } else {
+                cw_bonus_weight.setError(null);
+            }
+        }catch (NumberFormatException e) {
+            System.out.println("Must be an integer 0-9");
+            okFlag = false;
+        }
+        try{
+            int match401kWeight = Integer.parseInt(cw_match401k_weight.getText().toString().trim());
+
+            if (match401kWeight < 0 || match401kWeight > 9) {
+                cw_match401k_weight.setError("401k weight must be between 0 and 9");
+                okFlag = false;
+            } else {
+                cw_match401k_weight.setError(null);
+            }
+            }catch (NumberFormatException e) {
+            System.out.println("Must be an integer 0-9");
+            okFlag = false;
+        }
+        try{
+            int internetStipendWeight = Integer.parseInt(cw_internet_stipend_weight.getText().toString().trim());
+
+            if (internetStipendWeight < 0 || internetStipendWeight > 9) {
+                cw_internet_stipend_weight.setError("Internet stipend weight must be between 0 and 9");
+                okFlag = false;
+            } else {
+                cw_internet_stipend_weight.setError(null);
+            }
+        }catch (NumberFormatException e) {
+            System.out.println("Must be an integer 0-9");
+            okFlag = false;
+        }
+        try{
+            int accidentInsuranceWeight = Integer.parseInt(cw_accident_insurance_weight.getText().toString().trim());
+
+            if (accidentInsuranceWeight < 0 || accidentInsuranceWeight > 9) {
+                cw_accident_insurance_weight.setError("Accident insurance weight must be between 0 and 9");
+                okFlag = false;
+            } else {
+                cw_accident_insurance_weight.setError(null);
+            }
+        }catch (NumberFormatException e) {
+            System.out.println("Must be an integer 0-9");
+            okFlag = false;
+        }
+        try{
+            int tuitionReimbursementWeight = Integer.parseInt(cw_tuition_reimbursement_weight.getText().toString().trim());
+
+            if (tuitionReimbursementWeight < 0 || tuitionReimbursementWeight > 9) {
+                cw_tuition_reimbursement_weight.setError("Tuition reimbursement weight must be between 0 and 9");
+                okFlag = false;
+            } else {
+                cw_tuition_reimbursement_weight.setError(null);
+            }
+        }catch (NumberFormatException e) {
+            System.out.println("Must be an integer 0-9");
+            okFlag = false;
+        }
+
+
+
+    return okFlag;
+
     }
     //TODO add input validation
 }

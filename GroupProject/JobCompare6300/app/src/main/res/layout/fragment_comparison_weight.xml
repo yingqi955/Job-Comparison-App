@@ -16,7 +16,7 @@
             android:padding="16dp">
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cj_title_layout"
+                android:id="@+id/cw_title_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -35,12 +35,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cj_company_layout"
+                android:id="@+id/cw_company_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:hint="Bonus Weight"
-                app:layout_constraintTop_toBottomOf="@id/cj_title_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_title_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -55,12 +55,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cj_city_layout"
+                android:id="@+id/cw_city_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="401k Match Weight"
-                app:layout_constraintTop_toBottomOf="@id/cj_company_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_company_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -75,12 +75,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cj_state_layout"
+                android:id="@+id/cw_state_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Internet Stipend Weight"
-                app:layout_constraintTop_toBottomOf="@id/cj_city_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_city_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -95,12 +95,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cj_col_index_layout"
+                android:id="@+id/cw_col_index_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Accident Insurance Weight"
-                app:layout_constraintTop_toBottomOf="@id/cj_state_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_state_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -115,12 +115,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cj_yearly_salary_layout"
+                android:id="@+id/cw_yearly_salary_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Tuition Reimbursement Weight"
-                app:layout_constraintTop_toBottomOf="@id/cj_col_index_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_col_index_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -135,7 +135,7 @@
 
 
                 <LinearLayout
-                    android:id="@+id/cj_button_layout"
+                    android:id="@+id/cw_button_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="end"

@@ -109,7 +109,7 @@ public class JobCompareRepository {
     }
 
 
-
-
-
+    public void saveCurrentWeights(Weights weights) {
+        JobCompareRoomDatabase.databaseExecutorService.execute(() -> weightsDao.insert(weights));
+    }
 }

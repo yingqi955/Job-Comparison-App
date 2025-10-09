@@ -15,7 +15,7 @@ import androidx.room.Query;
 public interface WeightsDAO {
     //add constraints
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insertorUpdate(Weights weights);
+    void insert(Weights weights);
 
     @Delete
     void delete(Weights weights);

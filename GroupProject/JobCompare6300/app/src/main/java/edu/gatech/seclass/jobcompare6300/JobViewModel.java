@@ -62,5 +62,7 @@ public class JobViewModel extends AndroidViewModel {
     }
 
 
-
+    public void saveCurrentWeights(Weights weights) {
+        repository.saveCurrentWeights(weights);
+    }
 }
