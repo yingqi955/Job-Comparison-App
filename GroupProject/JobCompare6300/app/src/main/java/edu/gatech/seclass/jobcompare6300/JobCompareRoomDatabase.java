@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 
 @Database(
         entities = {Job.class, AppState.class, Weights.class},
-        version = 1,
+        version = 2,
         exportSchema = false
 )
 public abstract class JobCompareRoomDatabase extends RoomDatabase {
