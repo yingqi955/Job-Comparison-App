@@ -113,7 +113,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_salary_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-        System.out.println("Must be an integer 0-9");
+            cw_salary_weight.setError("Must be an integer 0-9");
+//        System.out.println("Must be an integer 0-9");
         okFlag = false;
         }
         try{
@@ -126,7 +127,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_bonus_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+            cw_bonus_weight.setError("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -139,7 +141,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_match401k_weight.setError(null);
             }
             }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+            cw_match401k_weight.setError("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -152,7 +155,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_internet_stipend_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
+            cw_internet_stipend_weight.setError("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -165,7 +169,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_accident_insurance_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
+            cw_accident_insurance_weight.setError("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -178,7 +183,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_tuition_reimbursement_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+            cw_tuition_reimbursement_weight.setError("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
             okFlag = false;
         }
 

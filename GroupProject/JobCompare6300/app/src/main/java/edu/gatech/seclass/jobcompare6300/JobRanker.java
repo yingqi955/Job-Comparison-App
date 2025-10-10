@@ -14,6 +14,7 @@ public class JobRanker {
         double matched401kValue =  adjustedYearlySalary * (job.match401k / 100.0);
 
         // temporary use just for jobscore calculation
+        //TODO update to current weights
         Weights newWeights = new Weights(weights);
 
         double sumOfWeights = newWeights.yearlySalaryWeight
