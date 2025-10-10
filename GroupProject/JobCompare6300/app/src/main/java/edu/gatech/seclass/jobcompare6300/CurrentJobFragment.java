@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -112,14 +113,15 @@ public class CurrentJobFragment extends Fragment {
 
             jobViewModel.saveCurrentJob(job);
             Toast.makeText(requireContext(), "Current job saved", Toast.LENGTH_SHORT).show();
-            requireActivity().getOnBackPressedDispatcher().onBackPressed(); // return to main menu
+            // return to main menu
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false);
 
         });
 
         // Adding cancel button functionality
         cj_cancel_button.setOnClickListener(v -> {
             Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
-            requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false);
         });
 
 

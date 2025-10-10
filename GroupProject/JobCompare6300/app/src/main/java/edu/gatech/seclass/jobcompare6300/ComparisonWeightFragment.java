@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -69,6 +70,12 @@ public class ComparisonWeightFragment extends Fragment {
             }
         });
 
+        // cancel button functionality
+        cw_cancel_button.setOnClickListener(v -> {
+            Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
+        });
+
 
         //save button functionality
         cw_save_button.setOnClickListener(v -> {
@@ -87,16 +94,12 @@ public class ComparisonWeightFragment extends Fragment {
 
             jobViewModel.saveCurrentWeights(weights);
             Toast.makeText(requireContext(), "Weights saved", Toast.LENGTH_SHORT).show();
-            requireActivity().getOnBackPressedDispatcher().onBackPressed(); // return to main menu
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
 
-                });
-        cw_cancel_button.setOnClickListener(v -> {
-            Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
-            requireActivity().getOnBackPressedDispatcher().onBackPressed();
         });
         // Clearing the text fields or setting them to the current job
         // need to do this but I need to get current weights
-    return view;
+        return view;
     }
     private boolean validateWeightFields(){
         boolean okFlag = true;
@@ -185,13 +188,6 @@ public class ComparisonWeightFragment extends Fragment {
             okFlag = false;
         }
 
-
-
-    return okFlag;
-
+        return okFlag;
     }
 }
-
-
-
-    
