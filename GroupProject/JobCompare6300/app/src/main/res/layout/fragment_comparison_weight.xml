@@ -7,7 +7,10 @@
     android:layout_height="match_parent"
     tools:context=".ComparisonWeightFragment">
 
-
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/cw_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -16,7 +19,7 @@
             android:padding="16dp">
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_title_layout"
+                android:id="@+id/cw_salary_weight_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -35,12 +38,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_company_layout"
+                android:id="@+id/cw_bonus_weight_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:hint="Bonus Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_title_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_salary_weight_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -55,12 +58,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_city_layout"
+                android:id="@+id/cw_match401k_weight_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="401k Match Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_company_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_bonus_weight_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -75,12 +78,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_state_layout"
+                android:id="@+id/cw_internet_stipend_weight_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Internet Stipend Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_city_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_match401k_weight_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -95,12 +98,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_col_index_layout"
+                android:id="@+id/cw_accident_insurance_weight_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Accident Insurance Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_state_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_internet_stipend_weight_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -115,12 +118,12 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_yearly_salary_layout"
+                android:id="@+id/cw_tuition_reimbursement_weight_layout"
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Tuition Reimbursement Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_col_index_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_accident_insurance_weight_layout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="12dp">
@@ -130,40 +133,38 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="number"
-                    android:imeOptions="actionNext"
+                    android:imeOptions="actionDone"
                     android:maxLines="1" />
-
-
-                <LinearLayout
-                    android:id="@+id/cw_button_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    tools:layout_editor_absoluteY="570dp">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/cw_cancel_button"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Cancel" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/cw_save_button"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:text="Save Weights" />
-                </LinearLayout>
             </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/cw_button_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:gravity="end"
+                app:layout_constraintTop_toBottomOf="@id/cw_tuition_reimbursement_weight_layout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cw_cancel_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cancel" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cw_save_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="Save Weights" />
+            </LinearLayout>
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
+    </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
