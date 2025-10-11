@@ -23,68 +23,56 @@ public class JobOfferFragmentTest {
     JobOfferFragmentTest.FragmentTestActivity activity = Robolectric.buildActivity(JobOfferFragmentTest.FragmentTestActivity.class).create().start().resume().get();
     JobOfferFragment fragment = new JobOfferFragment();
 
-
-
-
     @Test
     public void test_title_nonEmpty(){
 
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        String input = "Company1";
-
+        fillValidFields();
         EditText textView = fragment.getView().findViewById(R.id.jo_title_edittext);
-        textView.setText(input);
-        String input_val =  textView.getText().toString().trim();
-        assertFalse("Input can't be empty", input_val.isEmpty());
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
+
+        textView.setText("Company1");
+        add.performClick();
+
+        assertNull("Title is required", textView.getError());
     }
     @Test
     public void test_title_empty(){
 
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        String input = "";
-
+        fillValidFields();
         EditText textView = fragment.getView().findViewById(R.id.jo_title_edittext);
-        textView.setText(input);
-        String input_val =  textView.getText().toString().trim();
-        assertTrue("Input should be empty", input_val.isEmpty());
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
+
+        textView.setText("");
+        add.performClick();
+
+        assertEquals("Title is required", textView.getError());
     }
 
     //col index
     @Test
     public void col_index_correctInput(){
 
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "50";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_col_index_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must greater than 0", input_val >= 1);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("50");
+        add.performClick();
+
+        assertNull("", textView.getError());
     }
+
     @Test
     public void col_index_negativeInput(){
 
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-10";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_col_index_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input must be greater than or equal to 1", input_val >= 1);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be greater than or equal to 1");
-        }
+        textView.setText("-5");
+        add.performClick();
+
+        assertEquals("Cost of living index must be a positive integer (>= 1)", textView.getError());
     }
     @Test
     public void col_index_nanInput(){
@@ -101,41 +89,31 @@ public class JobOfferFragmentTest {
     }
 
 
-
+//yearly salary test
     @Test
     public void yearly_salary_correctInput(){
-
         fillValidFields();
-        String input = "100000";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_yearly_salary_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must greater than 0", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("100000");
+        add.performClick();
+
+        assertNull("", textView.getError());
 
     }
 
     @Test
     public void yearly_salary_negativeInput(){
-
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-10000";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_yearly_salary_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input should not be negative", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("-50000");
+        add.performClick();
+
+        assertEquals("Yearly salary must be greater than 0", textView.getError());
+//
     }
     @Test
     public void yearly_salary_nanInput(){
@@ -151,40 +129,31 @@ public class JobOfferFragmentTest {
 
     }
 
-
+    //yearly bonus tests
     @Test
     public void yearly_bonus_correctInput(){
-
         fillValidFields();
-        String input = "1000";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_yearly_bonus_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must greater than 0", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("1000");
+        add.performClick();
+
+        assertNull("", textView.getError());
 
     }
     @Test
     public void yearly_bonus_negativeInput(){
 
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-100";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_yearly_bonus_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input should not be negative", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("-5000");
+        add.performClick();
+
+        assertEquals("Yearly bonus must be greater than or equal to 0", textView.getError());
+
     }
     @Test
     public void yearly_bonus_nanInput(){
@@ -203,38 +172,41 @@ public class JobOfferFragmentTest {
     //match401k tests
     @Test
     public void match401k_correctInput(){
-
         fillValidFields();
-        String input = "2";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_401kmatch_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must greater than 0", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("2");
+        add.performClick();
+
+        assertNull("", textView.getError());
 
     }
     @Test
     public void match401k_negativeInput(){
-
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-5";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_401kmatch_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input should not be negative", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("-5");
+        add.performClick();
+
+        assertEquals("401K match must be between 0 and 6", textView.getError());
+
     }
+    @Test
+    public void match401k_largeInput(){
+        fillValidFields();
+        EditText textView = fragment.getView().findViewById(R.id.jo_401kmatch_edittext);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
+
+        textView.setText("7");
+        add.performClick();
+
+        assertEquals("401K match must be between 0 and 6", textView.getError());
+
+    }
+
     @Test
     public void match401k_nanInput(){
 
@@ -248,53 +220,31 @@ public class JobOfferFragmentTest {
         assertEquals("401K match must be a number", textView.getError().toString());
 
     }
-    @Test
-    public void match401k_outOfRange(){
-        fillValidFields();
-        EditText textView = fragment.getView().findViewById(R.id.jo_401kmatch_edittext);
-        Button add = fragment.getView().findViewById(R.id.jo_add_button);
-
-        textView.setText("7");
-        add.performClick();
-
-        assertEquals("401K match must be between 0 and 6", textView.getError().toString());
-
-    }
 
     //internet stipend tests
     @Test
     public void internetStipend_correctInput(){
-
         fillValidFields();
-        String input = "150";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_internet_stipend_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must greater than 0", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("100");
+        add.performClick();
+
+        assertNull("", textView.getError());
 
     }
     @Test
     public void internetStipend_negativeInput(){
-
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-5";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_internet_stipend_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input should not be negative", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("-300");
+        add.performClick();
+
+        assertEquals("Internet stipend must be between 0 and 360", textView.getError());
+
     }
     @Test
     public void internetStipend_nanInput(){
@@ -324,37 +274,27 @@ public class JobOfferFragmentTest {
     //Accident insurance tests
     @Test
     public void accidentInsurance_correctInput(){
-
         fillValidFields();
-        String input = "20000";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_accident_insurance_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must greater than 0", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("10000");
+        add.performClick();
+
+        assertNull("", textView.getError());
 
     }
     @Test
     public void accidentInsurance_negativeInput(){
-
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-5000";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_accident_insurance_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input should not be negative", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("-30000");
+        add.performClick();
+
+        assertEquals("Accident insurance must be between 0 and 50000", textView.getError());
+
     }
     @Test
     public void accidentInsurance_nanInput(){
@@ -385,37 +325,27 @@ public class JobOfferFragmentTest {
 //tuition reimbursement tests
 @Test
 public void tuitionReimbursement_correctInput(){
-
     fillValidFields();
-    String input = "1000";
-
     EditText textView = fragment.getView().findViewById(R.id.jo_tuition_reimbursement_edittext);
-    textView.setText(input);
-    try{
-        int input_val = Integer.parseInt(textView.getText().toString().trim());
-        assertTrue("Input must greater than 0", input_val >= 0);
+    Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-    }catch(NumberFormatException e){
-        fail("Input must be a positive integer");
-    }
+    textView.setText("10000");
+    add.performClick();
+
+    assertNull("", textView.getError());
 
 }
     @Test
     public void tuitionReimbursement_negativeInput(){
-
-//        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
         fillValidFields();
-        String input = "-50";
-
         EditText textView = fragment.getView().findViewById(R.id.jo_tuition_reimbursement_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertFalse("Input should not be negative", input_val >= 0);
+        Button add = fragment.getView().findViewById(R.id.jo_add_button);
 
-        }catch(NumberFormatException e){
-            fail("Input must be a positive integer");
-        }
+        textView.setText("-20000");
+        add.performClick();
+
+        assertEquals("Tuition reimbursement must be between 0 and 12000", textView.getError());
+
     }
     @Test
     public void tuitionReimbursement_nanInput(){
@@ -442,10 +372,6 @@ public void tuitionReimbursement_correctInput(){
         assertEquals("Tuition reimbursement must be between 0 and 12000", textView.getError().toString());
 
     }
-
-
-
-
 
     //this is to automatically fill all the fields with valid inputs, so the test can run on
     // the field desired (and not return an error early). The field being tested will be replaced
@@ -489,4 +415,11 @@ public void tuitionReimbursement_correctInput(){
 
 
     }
+//    private void fillFieldsClickButton(String input, int field_id){
+//        fillValidFields();
+//        EditText textView = fragment.getView().findViewById(field_id);
+//        Button add = fragment.getView().findViewById(R.id.jo_add_button);
+//        textView.setText(input);
+//        add.performClick();
+//    }
 }
