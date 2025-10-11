@@ -1,12 +1,15 @@
+# Test Plan 
+
 Author: Janak Regmi, Team 22
+Date: 10/11/2025
 
 
 
-# 1 Testing Strategy
+## 1 Testing Strategy
 
 
 
-## 1.1 Overall Strategy
+### 1.1 Overall Strategy
 
 We will use a combination of unit testing, integration testing, instrumentation (UI) testing, and manual system testing:
 
@@ -36,7 +39,7 @@ We will use a combination of unit testing, integration testing, instrumentation 
 
 
 
-## 1.2 Test Selection
+### 1.2 Test Selection
 
 We will use a mix of:
 
@@ -48,7 +51,7 @@ We will use a mix of:
 
 
 
-## 1.3 Adequacy Criterion
+### 1.3 Adequacy Criterion
 
 ### Black Box Testing
 - Unit tests should cover **at least 70% coverage of core logic.**
@@ -61,7 +64,7 @@ We will use a mix of:
 
 
 
-## 1.4 Bug Tracking
+### 1.4 Bug Tracking
 
 - Use **GitHub Issues** in the team repository to log bugs and enhancements.  
 
@@ -75,7 +78,7 @@ We will use a mix of:
 
 
 
-## 1.5 Technology
+### 1.5 Technology
 
 - **Unit tests**: AVD Pixel API 34 
 
@@ -87,34 +90,37 @@ We will use a mix of:
 
 
 
-| ID    | Name                          | Purpose                                   | Steps                                                                                                     | Expected Result                                                                        | Actual Result | Pass/Fail | Notes |
-|-------|-------------------------------|-------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|---------------|----------|-------|
-| TC-01 | App Launch                    | Ensure app starts and main screen appears | 1. Install APK or run on emulator. 2. Launch app.                                                         | App opens without crash, displays main list or "No jobs yet" screen within 3s.         |  |  |  |
-| TC-02 | Create Job Offer - valid      | Verify job creation flow                  | 1. Main -> Add Job. 2. Fill required fields (Title, Company, Base Salary, Location). 3. Save.             | Job saved and visible in job list with correct values.                                 |  |  |  |
-| TC-03 | Create Job Offer - validation | Form validation checks                    | 1. Add Job. 2. Leave required fields empty or enter negative salary. 3. Attempt Save.                     | Validation message shown; save blocked. Field-level errors displayed.                  |  |  |  |
-| TC-04 | Edit Job Offer                | Ensure edits persist                      | 1. Select existing job. 2. Modify salary or benefits. 3. Save.                                            | Changes reflected in list and details view.                                            |  |  |  |
-| TC-05 | Add Current Job               | Verify current job add functoin           | 1. Main- -> Add Current Job. 2. Fill required fields. 3. Save.                                            | Current job information is saved and shows upon selecting 'enter or edit current job'. |  |  |  |
-| TC-06 | Persistence between runs      | Data persists across app kills            | 1. Create job(s). 2. Force close app or reboot emulator. 3. Reopen app.                                   | Previously created jobs still appear; no data loss.                                    |  |  |  |
-| TC-07 | Compare two offers            | Compare logic UI and output               | 1. Create at least two jobs. 2. Select both and click Compare.                                            | Comparison view opens with side-by-side metrics and a recommended choice or score.     |  |  |  |
-| TC-08 | Calculation accuracy          | Test scoring function correctness         | Use test data (see Test Data section) and compute expected scores manually; run compare.                  | App computes score matching manual calculation.                                        |  |  | Provide test values in Notes. |
-| TC-09 | Empty state                   | Behavior with no jobs                     | 1. Fresh install / cleared DB. 2. Open app.                                                               | Shows "No job offers" message and Add button. No crash.                                |  |  |  |
-
+| ID    | Name                          | Purpose                                   | Steps                                                                                                     | Expected Result                                                                        | Actual Result | Pass/Fail | Notes/Screenshot |
+|-------|-------------------------------|-------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|---------------|-----------|------------------|
+| TC-01 | App Launch                    | Verify app starts and main screen appears | 1. Install APK or run on emulator.<br>2. Launch app.               | App opens without crash, displays main list or "No jobs yet" screen.         | App launched without any issues | Pass | ![TC-01](screenshots/TC-01_AppLaunch.png) |
+| TC-02 | Add Current Job               | Verify adding or editing current job works           | 1. Main → “Enter/Edit Current Job”.<br>2. Fill required fields.<br>3. Tap Save.<br>4. Return to the menu and reopen the screen. | Current job information is saved and shows upon selecting 'enter or edit current job'. | User is able to add Current job and return to main menu after save | Pass  | ![TC-02](screenshots/TC-02_CurrentJob.png) |
+| TC-03 | Create Job Offer (valid input)      | Verify job creation flow                  | 1. Go to Main → “Add Job Offer”.<br>2. Fill all required fields (Title, Company, Salary, Location, etc.).<br>3. Tap Save. | Job saved and visible in the job list with correct values.                                 | User is able to add or create the job with valid data | Pass | ![TC-03](screenshots/TC-03_CreateOffer_Valid.png) |
+| TC-04 | Create Job Offer (invalid input) | Verify form validation for empty/invalid fields         | 1. Open “Add Job Offer”.<br>2. Leave a required field empty or enter a negative salary.<br>3. Tap Save. | Validation message shown, save blocked. Field-level errors displayed.                  | User is not able to add or create a job with invalid data | Pass | ![TC-04](screenshots/TC-04_CreateOffer_Invalid.png) |
+| TC-05 | Edit Current Job             | Verify edits persisted                      | 1. Select the existing Job.<br>2. Modify salary or benefits.<br>3. Save.<br>4. Reopen job details. | Current job saved, persists correctly, and fields reload with saved data. | User able to update Current Job with new data | Pass | ![TC-05](screenshots/TC-05_CurrentJob.png) |
+| TC-06 | Persistence between runs      | Verify data persistence between app restarts            | 1. Create job(s).<br>2. Force close the app or reboot emulator.<br>3. Reopen app. | Previously created jobs still appear; no data loss. | It was the same data and the last screen where I was working, after closing and going back to the app | Pass | ![TC-06](screenshots/TC-06_Persistence.png) |
+| TC-07 | Compare two offers            | Verify comparison screen works correctly          | 1. Create at least two jobs.<br>2. Select both and click Compare. | Comparison view opens with side-by-side metrics and a recommended choice or score. |  |  |  |
+| TC-08 | Calculation accuracy          | Verify scoring function correctness         | 1. Input known job values (see Test Data).<br>2. Run compare.<br>3. Manually calculate adjusted scores. | App computes score matching manual calculation. |  |  | Notes: Will provide test values in Notes. |
+| TC-09 | Empty state                   | Verify proper handling when no data exists | 1. Fresh install / cleared app data.<br>2. Open app. | Shows "No job offers yet" message and Add button. No crash. |  |  |  |
+| TC-10 | Adjust Comparison Weights     | Verify weight adjustment and persistence        | 1. Go to Main → “Comparison Settings”.<br>2. Set weights (0–9) for each attribute.<br>3. Tap Save.<br>4. Reopen settings. | Entered weights persist correctly and affect job ranking in comparisons. |  |  |  |
 
 
 > Notes:
 
-> - Will fill \*\*Actual Result\*\* and \*\*Pass/Fail\*\* after running tests.
+
+> - Filled with \*\*Actual Result\*\* and \*\*Pass/Fail\*\* for executed tests.
+
+> - Will fill \*\*Actual Result\*\* and \*\*Pass/Fail\*\* after running tests for the rest.
 
 > - If a test is not applicable to feature set, mark "N/A" and justify in Notes.
 
 
 
-## Test Data (sample)
-Will use these concrete values:
+## 2.1 Test Data (sample)
+Job A used for 'Current Job' and Job B for 'Job Offer':
 
 
 
-- **Job A**:
+**Job A**:
 
 - Title: `Software Engineer I`  
 - Company: `Aerospace, Inc.`
@@ -129,7 +135,7 @@ Will use these concrete values:
 
 
 
-- **Job B**:
+**Job B**:
 
 - Title: `Primary Software Engineer`
 - Company: `George Housing`
@@ -145,13 +151,13 @@ Will use these concrete values:
 
 
 
-# 3 How to Run Tests (if automated)
+## 3 How to Run Tests and Progress
 
-- Unit: `./gradlew test`  
+- Unit: `./gradlew test`  (ran 70% in D3)
 
-- UI: `./gradlew connectedAndroidTest`  
+- UI: `./gradlew connectedAndroidTest` (ran 70% in D3) 
 
-- Manual: Run APK on emulator/device.  
+- Manual: Run APK on emulator/device. (ran 60% in D3)
 
 
 
