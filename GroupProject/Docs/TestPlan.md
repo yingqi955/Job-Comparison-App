@@ -102,6 +102,8 @@ We will use a mix of:
 | TC-08 | Calculation accuracy          | Verify scoring function correctness         | 1. Input known job values (see Test Data).<br>2. Run compare.<br>3. Manually calculate adjusted scores. | App computes score matching manual calculation. |  |  | Notes: Will provide test values in Notes. |
 | TC-09 | Empty state                   | Verify proper handling when no data exists | 1. Fresh install / cleared app data.<br>2. Open app. | Shows "No job offers yet" message and Add button. No crash. |  |  |  |
 | TC-10 | Adjust Comparison Weights     | Verify weight adjustment and persistence        | 1. Go to Main → “Comparison Settings”.<br>2. Set weights (0–9) for each attribute.<br>3. Tap Save.<br>4. Reopen settings. | Entered weights persist correctly and affect job ranking in comparisons. |  |  |  |
+| TC-11 | UI Responsiveness (Rotation) | Verify UI adapts across orientation changes | 1. Launch app. 2. Open Job List or Compare screen. 3. Rotate device from portrait → landscape → portrait. | UI adjusts correctly without overlap or cutoff. No crash. Data remains visible after rotation. | Working as Expected when we rotate device from portrait - landscape - portrait | Pass | ![TC-11 Landscape](screenshots/TC-11_Rotation_Landscape.png), ![TC-11 Portrait](screenshots/TC-11_Rotation_Portrait)|
+| TC-12 | UI Responsiveness (Screen Sizes) | Verify UI adapts across different emulator/device screen sizes | 1. Run the app on Pixel 5 (phone). 2. Run app on Pixel C (tablet). 3. Navigate to Job List and Compare screens. | UI layouts adjust proportionally (no cut-off, scaling issues, or misalignment). |               |           | Add screenshots for phone vs tablet |
 
 
 > Notes:
