@@ -1,7 +1,5 @@
 package edu.gatech.seclass.jobcompare6300;
 
-import android.util.Log;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -19,7 +17,6 @@ public class JobRanker {
         double matched401kValue = adjustedYearlySalary * (job.match401k / 100.0);
 
         // temporary use just for jobscore calculation
-        //TODO update to current weights
         Weights newWeights = new Weights(weights);
 
         double sumOfWeights = newWeights.yearlySalaryWeight
@@ -30,7 +27,7 @@ public class JobRanker {
                 + newWeights.tuitionReimbursementWeight;
 
         if (sumOfWeights == 0) {
-            // default everything to 1
+            // default everything to 1 when no weights are set
             newWeights.yearlySalaryWeight = 1;
             newWeights.yearlyBonusWeight = 1;
             newWeights.match401kWeight = 1;

@@ -28,7 +28,7 @@
     <fragment
         android:id="@+id/listofJobFragment"
         android:name="edu.gatech.seclass.jobcompare6300.ListofJobFragment"
-        android:label="Jobs"
+        android:label="Select and Compare Jobs"
         tools:layout="@layout/fragment_job_list" >
         <action
             android:id="@+id/action_listofJobFragment_to_compareTwoJobsFragment"
