@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph.xml"
+    app:startDestination="@id/mainMenuFragment">
+
+    <fragment
+        android:id="@+id/mainMenuFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.MainMenuFragment"
+        android:label="Main Menu"
+        tools:layout="@layout/fragment_main_menu" >
+        <action
+            android:id="@+id/action_mainMenuFragment_to_currentJobFragment"
+            app:destination="@id/currentJobFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_jobOfferFragment"
+            app:destination="@id/jobOfferFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_comparisonWeightFragment"
+            app:destination="@id/comparisonWeightFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_listofJobFragment"
+            app:destination="@id/listofJobFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/listofJobFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.ListofJobFragment"
+        android:label="Select and Compare Jobs"
+        tools:layout="@layout/fragment_job_list" >
+        <action
+            android:id="@+id/action_listofJobFragment_to_compareTwoJobsFragment"
+            app:destination="@id/compareTwoJobsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/currentJobFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.CurrentJobFragment"
+        android:label="Enter Current Job"
+        tools:layout="@layout/fragment_current_job" />
+    <fragment
+        android:id="@+id/jobOfferFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.JobOfferFragment"
+        android:label="Enter Job Offer"
+        tools:layout="@layout/fragment_job_offer" >
+        <action
+            android:id="@+id/action_jobOfferFragment_to_compareTwoJobsFragment"
+            app:destination="@id/compareTwoJobsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/compareTwoJobsFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.CompareTwoJobsFragment"
+        android:label="Job Comparison Results"
+        tools:layout="@layout/fragment_compare_two_jobs">
+        <argument
+            android:name="jobIdLeft"
+            app:argType="long" />
+        <argument
+            android:name="jobIdRight"
+            app:argType="long" />
+        <argument
+            android:name="sourceFragment"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/comparisonWeightFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.ComparisonWeightFragment"
+        android:label="Edit Comparison Weights"
+        tools:layout="@layout/fragment_comparison_weight" />
+</navigation>
