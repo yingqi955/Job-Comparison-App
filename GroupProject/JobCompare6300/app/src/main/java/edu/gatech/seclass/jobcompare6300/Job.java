@@ -2,10 +2,13 @@ package edu.gatech.seclass.jobcompare6300;
 
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "jobs")
 public class Job {
+//    @Ignore
+//    public Job() {}
 
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "job_id")
