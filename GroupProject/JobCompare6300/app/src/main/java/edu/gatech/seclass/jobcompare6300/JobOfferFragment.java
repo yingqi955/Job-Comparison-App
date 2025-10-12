@@ -135,7 +135,7 @@ public class JobOfferFragment extends Fragment {
         // Adding Cancel button functionality
         jo_cancel_button.setOnClickListener(v -> {
             Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
-            requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false);
         });
 
         // Adding Compare button functionality

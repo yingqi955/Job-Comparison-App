@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -69,6 +70,12 @@ public class ComparisonWeightFragment extends Fragment {
             }
         });
 
+        // cancel button functionality
+        cw_cancel_button.setOnClickListener(v -> {
+            Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
+        });
+
 
         //save button functionality
         cw_save_button.setOnClickListener(v -> {
@@ -87,12 +94,12 @@ public class ComparisonWeightFragment extends Fragment {
 
             jobViewModel.saveCurrentWeights(weights);
             Toast.makeText(requireContext(), "Weights saved", Toast.LENGTH_SHORT).show();
-            requireActivity().getOnBackPressedDispatcher().onBackPressed(); // return to main menu
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
 
-                });
+        });
         // Clearing the text fields or setting them to the current job
         // need to do this but I need to get current weights
-    return view;
+        return view;
     }
     private boolean validateWeightFields(){
         boolean okFlag = true;
@@ -106,7 +113,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_salary_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-        System.out.println("Must be an integer 0-9");
+            cw_salary_weight.setError("Must be an integer 0-9");
+//        System.out.println("Must be an integer 0-9");
         okFlag = false;
         }
         try{
@@ -119,7 +127,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_bonus_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+            cw_bonus_weight.setError("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -132,7 +141,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_match401k_weight.setError(null);
             }
             }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+            cw_match401k_weight.setError("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -145,7 +155,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_internet_stipend_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
+            cw_internet_stipend_weight.setError("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -158,7 +169,8 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_accident_insurance_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
+            cw_accident_insurance_weight.setError("Must be an integer 0-9");
             okFlag = false;
         }
         try{
@@ -171,17 +183,11 @@ public class ComparisonWeightFragment extends Fragment {
                 cw_tuition_reimbursement_weight.setError(null);
             }
         }catch (NumberFormatException e) {
-            System.out.println("Must be an integer 0-9");
+            cw_tuition_reimbursement_weight.setError("Must be an integer 0-9");
+//            System.out.println("Must be an integer 0-9");
             okFlag = false;
         }
 
-
-
-    return okFlag;
-
+        return okFlag;
     }
 }
-
-
-
-    

@@ -6,20 +6,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import java.text.DecimalFormat;
 
 public class CompareTwoJobsFragment extends Fragment {
-
-    private static final String ARG_JOB_ID_LEFT = "jobIDLeft";
-    private static final String ARG_JOB_ID_RIGHT = "JobIDRight";
-    private static final String ARG_SOURCE_FRAGMENT = "sourceFragment";
-
     private Long jobIDLeft;
     private Long jobIDRight;
     private String sourceFragment;
@@ -56,7 +53,9 @@ public class CompareTwoJobsFragment extends Fragment {
     TextView cmpTblTrRight;
     TextView cmpTblJsRight;
 
+    Button cmp_tbl_main_menu_button;
 
+    Button cmp_tbl_new_compare_button;
 
     public CompareTwoJobsFragment() {
         // Required empty public constructor
@@ -97,6 +96,17 @@ public class CompareTwoJobsFragment extends Fragment {
         cmpTblTrRight = v.findViewById(R.id.cmp_tbl_tr_right);
         cmpTblJsRight = v.findViewById(R.id.cmp_tbl_js_right);
 
+        cmp_tbl_main_menu_button = v.findViewById(R.id.cmp_tbl_main_menu_button);
+        cmp_tbl_new_compare_button = v.findViewById(R.id.cmp_tbl_new_compare_button);
+
+        cmp_tbl_main_menu_button.setOnClickListener(view -> {
+            NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
+        });
+
+        cmp_tbl_new_compare_button.setOnClickListener(view -> {
+            return; //TODO return to job list fragment
+        });
+
         return  v;
     }
 
@@ -122,6 +132,8 @@ public class CompareTwoJobsFragment extends Fragment {
                 // if this fragment is loaded from any other fragment
                 cmpTblHeaderLeft.setText("Job 1");
                 cmpTblHeaderRight.setText("Job 2");
+
+                cmp_tbl_new_compare_button.setVisibility(View.VISIBLE);
             }
 
             jobViewModel.getJobById(jobIDLeft).observe(getViewLifecycleOwner(), job -> {
