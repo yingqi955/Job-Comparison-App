@@ -47,6 +47,8 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
     public View onCreateView(@NonNull LayoutInflater inflater,
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
+        firstSelectedId = null;
+        secondSelectedId = null;
         return inflater.inflate(R.layout.fragment_job_list, container, false);
     }
 
