@@ -85,7 +85,7 @@ Cancel: weights remain default status of all =1, or previously set weights.
 
 ---
 
-### Compare two jobs
+### Compare Jobs
 
 **Requirement:** The user is able to select 2 jobs to compare (exactly 2) and show with the table contains title, company, location. AYS(annual adjusted salary), AYB(annual bonus adjusted), 401k%, IS, AI, TR, and job score.
 
