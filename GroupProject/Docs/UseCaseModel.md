@@ -10,7 +10,7 @@
 
 ### launch and navigate to main menu
 
-**Requirement:** User is able to launch the app and view the main menu with these options: Manage Current Job, Manage job Offers, Adjust Comparion settings, Compare jobs where disable "Compare Jobs" until there exists at least one job offer.
+**Requirement:** User is able to launch the app and view the main menu with these options: Manage Current Job, Manage job Offers, Adjust Comparison settings, and "Compare Jobs", which is disabled until there exists at least one job offer and a current jbo.
 
 **Preconditions:** 
 
@@ -74,27 +74,14 @@
 
 **Post-conditions:**
 
-Save: `ComparisonWeights` is set and can be used for future ranking.
+Save: `Weights` is set and can be used for future ranking.
 
-Cancel: weights remain default status.
+Cancel: weights remain default status of all =1, or previously set weights.
 
 **Scenarios:**
 
 ![User sets weights → Save → System validates (0–9) → Persists → Confirms.](../Docs/images/adjust-comparison-setting.png)
 
----
-
-### View ranked job list
-
-**Requirement:** The user is able to see all the jobs ranked best to worst by the computed job score, with the current job marked in the list.
-
-**Precondition:** at least one job exists and the weights available.
-
-**Post-conditions:** The ranked list displayed to the user, and user is allow to select 2 jobs for comparison.
-
-**Scenarios:**
-
-![User opens “Compare Jobs” → System computes/updates scores → Displays ranked list with Title & Company.](../Docs/images/show-ranked-job.png)
 
 ---
 
@@ -104,7 +91,7 @@ Cancel: weights remain default status.
 
 **Precondition:**
 
-the ranked list is visible and accurate, at least 2 jobs are available to choose from, and the job score computation method is available.
+There are a minimum of two jobs in the job list.
 
 **Post-conditions:**
 
@@ -114,17 +101,4 @@ Comparison table is displayed to the user. The user is able to choose "compare a
 
 ![User picks two jobs → System loads their `RankedJob` data → Displays side-by-side table.](../Docs/images/compare-2-job.png)
 
----
-
-### Persists and retrieve data
-
-**Requirement:** The system itself should be able to save or retrieve `CurrentJob`, `JobOffer`, and `ComparisonWeights` to local storage, and with accurate CurrentJob and zero or more offers.
-
-**Precondition:** local storage is available, or any kind of framework to store and retrieve data.
-
-**Post-conditions:** Data is durably stored and reloaded for the future app launch.
-
-**Scenarios:**
-
-![On Save → System serializes and writes to storage → Confirms success. On Launch → System reads storage → Rehydrates models.](../Docs/images/retrieve.png)
 
