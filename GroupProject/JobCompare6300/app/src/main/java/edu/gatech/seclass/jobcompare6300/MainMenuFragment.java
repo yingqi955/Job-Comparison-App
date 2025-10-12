@@ -62,7 +62,7 @@ public class MainMenuFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_jobOfferFragment);
         });
 
-        MaterialButton viewJobs = view.findViewById(R.id.mm_view_jobs_button);
+        MaterialButton viewJobs = view.findViewById(R.id.mm_compare_jobs_button);
         viewJobs.setOnClickListener(v ->
                 NavHostFragment.findNavController(this)
                         .navigate(R.id.action_mainMenuFragment_to_listofJobFragment)
