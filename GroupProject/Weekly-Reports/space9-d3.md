@@ -1,0 +1,11 @@
+- Created the Weights class
+- Created the WeightsDAO
+- Got the functionality working on both
+- Created a unit test plan 
+- Created unit tests for:
+  - ComparisonWeightFragment
+  - CurrentJobFragment
+  - JobOfferFragment
+  - JobRanker
+- Collaborated with the team on prs and final merge
+- Submitted final team commit id
