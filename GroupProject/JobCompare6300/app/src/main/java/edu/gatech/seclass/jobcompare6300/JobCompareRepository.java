@@ -41,6 +41,10 @@ public class JobCompareRepository {
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> {
             AppState s = new AppState();
             appStateDao.insertIfMissing(s);
+
+            Weights w = new Weights();
+            weightsDao.insert(w);
+
         });
     }
 
