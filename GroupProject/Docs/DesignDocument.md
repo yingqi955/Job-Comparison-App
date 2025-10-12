@@ -2,9 +2,15 @@
 
 **Author**: Franklin George (Team 022)
 
-**Version**: 1
+**Version**: 2
 
-**Date**: 10/05/2025
+**Changes**:
+* Updated component diagram
+* Updated class diagram to include current classes used in app implementation
+* Updated textual content
+
+
+**Date**: 10/11/2025
 
 ## 1 Design Considerations
 
@@ -12,18 +18,19 @@
 
 * The system is a single user, single device application. There is no cross-device synchronization required.
 * The Cost of Living Index is given as an integer, so we assume that 100 is the reference point (baseline). The formula `adjusted_amount = amount * (100 / cOLIndex)` is used.
-* If all weights are set to 0, then they default to equal weighting (all weights are 1)
+* If all weights are set to 0, then they default to equal weighting (all weights are set to 1).
 
 ### 1.2 Constraints
 
 * The Android app is built using target API level 34 i.e. Android 14.
-* UI must be intuitive and responsive
+* UI must be intuitive and responsive.
 * Attribute contstraints:
     * 401k match: 0–6 (whole percent)
     * Internet stipend: 0–360 (USD annually)
     * Accident insurance: 0–50,000 (USD annually)
     * Tuition reimbursement: 0–12,000 (USD annually)
-* The comparison functionality must be enabled only when there is one saved current job and at least one saved job offer.
+    * Comparison Weights for each field: 0-9
+* The comparison functionality must be enabled only when there is one saved current job and at least one saved job offer, or at least two job offers.
 
 ### 1.3 System Environment
 
@@ -51,19 +58,22 @@ Deployment is minimal. All components run on a single Android device within the 
 
 ## 3 Low-Level Design
 
-* The app follows the principle of separation of concerns by creating various components/layers to separately manage each component of the app, such UI, Domain, Data layers.
-* The UI is implemented using single Activity and multiple Fragment architecture. The navigation between Fragments is achieved using [Navigation component](https://developer.android.com/guide/navigation).
-* The app uses [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) to hold UI related data and [LiveData](https://developer.android.com/topic/libraries/architecture/livedata) so that UI components(Views) can observe the data and be updated due to changes. This helps in designing apps to follow the [MVVM](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) (Model-View-ViewModel) pattern.
-* The persistence of data is achieved by SQLite database. The app uses an SQLite abstraction library called [Room](https://developer.android.com/training/data-storage/room) persistence library that makes it easier to define and manage the database and its entities. The Room library defines Entities for each relational table in the database and DAOs (Data Access Objects) to query the tables. It also uses a Repository that provides APIs to access the data in the underlying database.
-* As UI controls are executed on the main thread of the running app's process, any database access or compute intensive task must be offloaded to worker threads to prevent frozen screen or ANR (Application Not Responding) errors. The app uses ExecutorService threadpool to achieve this.
+* The app follows the principle of separation of concerns by creating various components/layers to separately manage each component of the app: UI, Presentation, Domain, and Data layers.
+* The UI is implemented using a single Activity (`MainActivity`) and multiple Fragments for each 'page' of the app (`MainMenuFragment`, `CurrentJobFragment`, `JobOfferFragment`, `ComparisonWeightFragment`, `ListofJobFragment`, `CompareTwoJobsFragment`). Each of these have an XML layout.
+* The navigation between Fragments is achieved using [Navigation component](https://developer.android.com/guide/navigation) APIs and a `nav_graph.xml`.
+* The `ListofJobFragment` uses a [RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview-custom) (and its associated Adaptor class) to dynamically display the sorted list of ranked jobs.
+* The app uses [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) instance that persists throughout the life cycle of the app and [LiveData](https://developer.android.com/topic/libraries/architecture/livedata) instances so that UI components(Views) can observe the data and be updated due to changes. This allows the app to follow the [MVVM](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) (Model-View-ViewModel) pattern.
+* The persistence of data is achieved by SQLite database. The app uses an SQLite abstraction library called [Room](https://developer.android.com/training/data-storage/room) persistence library that makes it easier to define and manage the database and its entities. The Room library defines Entities for each relational table in the database and DAOs (Data Access Objects) to query the tables. It also uses a `JobCompareRepository` class that provides APIs to access the data in the underlying database.
+* The app creates 3 SQLite tables: `jobs`, `app_state` and `weights_table` to persist the data generated by the app.
+* As UI controls are executed on the main thread of the running app's process, any database access or compute intensive task must be offloaded to worker threads to prevent frozen screen or ANR (Application Not Responding) errors. The app creates an `ExecutorService` threadpool in the `JobCompareRoomDatabase` class and the `JobCompareRepository` APIs perform all database reads/writes on the executor threads. ([Reference](https://developer.android.com/develop/background-work/background-tasks/asynchronous/java-threads#create-multiple))
+
+
 
 ### 3.1 Class Diagram
 
-The domain layer component uses the following classes:
+The following diagram shows the classes used in each component layer of the app and their mutual relationships:
 
 ![Class Diagram](./design_doc_images/class_diagram.png)
-
-The class diagrams of other components will be added in future revisions of the design document.
 
 ## 4 User Interface Design
 
