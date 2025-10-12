@@ -11,22 +11,22 @@ public class Weights {
     public int weightsID = 1;
 
     @ColumnInfo(name = "salary_weight")
-    public int yearlySalaryWeight;
+    public int yearlySalaryWeight = 1;
 
     @ColumnInfo(name = "bonus_weight")
-    public int yearlyBonusWeight;
+    public int yearlyBonusWeight = 1;
 
     @ColumnInfo(name = "match401k_weight")
-    public int match401kWeight;
+    public int match401kWeight = 1;
 
     @ColumnInfo(name = "internet_stipend_weight")
-    public int internetStipendWeight;
+    public int internetStipendWeight = 1;
 
     @ColumnInfo(name = "accident_insurance_weight")
-    public int accidentInsuranceWeight;
+    public int accidentInsuranceWeight = 1;
 
     @ColumnInfo(name = "tuition_reimbursement_weight")
-    public int tuitionReimbursementWeight;
+    public int tuitionReimbursementWeight = 1;
 
     public Weights() {
     }
