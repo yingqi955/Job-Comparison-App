@@ -19,6 +19,20 @@
         <action
             android:id="@+id/action_mainMenuFragment_to_comparisonWeightFragment"
             app:destination="@id/comparisonWeightFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_listofJobFragment"
+            app:destination="@id/listofJobFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/listofJobFragment"
+        android:name="edu.gatech.seclass.jobcompare6300.ListofJobFragment"
+        android:label="Jobs"
+        tools:layout="@layout/fragment_job_list" >
+        <action
+            android:id="@+id/action_listofJobFragment_to_compareTwoJobsFragment"
+            app:destination="@id/compareTwoJobsFragment" />
     </fragment>
     <fragment
         android:id="@+id/currentJobFragment"

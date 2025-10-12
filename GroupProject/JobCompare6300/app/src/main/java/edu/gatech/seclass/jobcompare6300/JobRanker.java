@@ -1,6 +1,11 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import android.util.Log;
+
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class JobRanker {
     public static double adjustForCostOfLiving(double amount, int colIndex) {
@@ -11,7 +16,7 @@ public class JobRanker {
         double adjustedYearlySalary = adjustForCostOfLiving(job.yearlySalary, job.costOfLivingIndex);
         double adjustedYearlyBonus = adjustForCostOfLiving(job.yearlyBonus, job.costOfLivingIndex);
 
-        double matched401kValue =  adjustedYearlySalary * (job.match401k / 100.0);
+        double matched401kValue = adjustedYearlySalary * (job.match401k / 100.0);
 
         // temporary use just for jobscore calculation
         //TODO update to current weights
@@ -45,21 +50,22 @@ public class JobRanker {
 
         return jobScore;
     }
-    
+
     public static RankedJob getRankedJob(Job job, Weights weights) {
         double adjustedYearlySalary = adjustForCostOfLiving(job.yearlySalary, job.costOfLivingIndex);
         double adjustedYearlyBonus = adjustForCostOfLiving(job.yearlyBonus, job.costOfLivingIndex);
-        
+
         double jobScore = getJobScore(job, weights);
-        
+
         return new RankedJob(job, adjustedYearlySalary, adjustedYearlyBonus, jobScore);
     }
 
     public static List<RankedJob> getSortedRankedJobs(List<Job> jobs, Weights weights) {
+        //.toList() makes the string immutable, not able to sort!
         List<RankedJob> rankedJobs = jobs.stream()
                 .map(job -> getRankedJob(job, weights))
-                .toList();
-        rankedJobs.sort((r1, r2) -> Double.compare(r2.jobScore, r1.jobScore));
+                .collect(Collectors.toCollection(ArrayList::new));
+        rankedJobs.sort(Comparator.comparingDouble((RankedJob r) -> r.jobScore).reversed());
         return rankedJobs;
     }
 }

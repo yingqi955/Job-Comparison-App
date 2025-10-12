@@ -4,11 +4,14 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+
+import com.google.android.material.button.MaterialButton;
 
 
 public class MainMenuFragment extends Fragment {
@@ -16,6 +19,8 @@ public class MainMenuFragment extends Fragment {
     Button mm_current_job_button;
     Button mm_job_offer_button;
     Button mm_comparison_weights_button;
+
+
 
     public MainMenuFragment() {
         // Required empty public constructor
@@ -36,6 +41,12 @@ public class MainMenuFragment extends Fragment {
         mm_job_offer_button = view.findViewById(R.id.mm_job_offer_button);
         mm_comparison_weights_button = view.findViewById(R.id.mm_comparison_weights_button);
 
+//        if (getChildFragmentManager().findFragmentById(R.id.jobs_container) == null) {
+//            getChildFragmentManager()
+//                    .beginTransaction()
+//                    .replace(R.id.jobs_container, new ListofJobFragment())
+//                    .commit();
+//        }
 
 
         mm_current_job_button.setOnClickListener(v -> {
@@ -50,6 +61,12 @@ public class MainMenuFragment extends Fragment {
         mm_job_offer_button.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_jobOfferFragment);
         });
+
+        MaterialButton viewJobs = view.findViewById(R.id.mm_view_jobs_button);
+        viewJobs.setOnClickListener(v ->
+                NavHostFragment.findNavController(this)
+                        .navigate(R.id.action_mainMenuFragment_to_listofJobFragment)
+        );
 
         return view;
     }
