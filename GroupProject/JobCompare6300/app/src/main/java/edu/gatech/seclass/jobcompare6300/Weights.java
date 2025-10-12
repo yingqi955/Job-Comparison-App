@@ -32,6 +32,17 @@ public class Weights {
     }
 
     public Weights(Weights otherWeights) {
+
+        if (otherWeights == null) {
+            this.weightsID = 1;
+            this.yearlySalaryWeight = 1;
+            this.yearlyBonusWeight = 1;
+            this.match401kWeight = 1;
+            this.internetStipendWeight = 1;
+            this.accidentInsuranceWeight = 1;
+            this.tuitionReimbursementWeight = 1;
+            return;
+        }
         this.weightsID = otherWeights.weightsID;
         this.yearlySalaryWeight = otherWeights.yearlySalaryWeight;
         this.yearlyBonusWeight = otherWeights.yearlyBonusWeight;

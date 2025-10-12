@@ -1,0 +1,175 @@
+package edu.gatech.seclass.jobcompare6300;
+import android.annotation.SuppressLint;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobClickListener  {
+    private JobViewModel jobViewModel;
+
+    private List<Job> jobList = new ArrayList<>();
+
+    private Job currentJob;
+    private List<Job> jobOffers = new ArrayList<>();
+
+    private JobListAdaptor adapter;
+    private RecyclerView recyclerView;
+
+    private Long currentJobID = null;
+
+    private Weights currentWeights;
+
+    private List<RankedJob> rankedjobs = new ArrayList<>();
+
+    private Long firstSelectedId = null;
+    private Long secondSelectedId = null;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_job_list, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view,
+                              @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        recyclerView = view.findViewById(R.id.job_list);
+
+        adapter = new JobListAdaptor(requireContext(), rankedjobs);
+        adapter.setOnJobClickListener(this);
+
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        jobViewModel = new ViewModelProvider(requireActivity()).get(JobViewModel.class);
+
+        jobViewModel.getCurrentJob().observe(getViewLifecycleOwner(), new Observer<Job>() {
+            @Override
+            public void onChanged(Job job) {
+                currentJob = job;
+                mergeJobsAndUpdateUI();
+            }
+        });
+
+        jobViewModel.getJobOffers().observe(getViewLifecycleOwner(), new Observer<List<Job>>() {
+            @Override
+            public void onChanged(List<Job> jobs) {
+                jobOffers = jobs != null ? jobs : new ArrayList<Job>();
+                mergeJobsAndUpdateUI();
+            }
+        });
+
+        jobViewModel.getCurrentJobId().observe(getViewLifecycleOwner(), new Observer<Long>() {
+            @Override
+            public void onChanged(Long id) {
+                currentJobID = id;
+                if (adapter != null) adapter.setCurrentJobId(currentJobID);
+                mergeJobsAndUpdateUI();
+            }
+        });
+
+        jobViewModel.getCurrentWeights().observe(getViewLifecycleOwner(), new Observer<Weights>() {
+            @Override
+            public void onChanged(Weights weights) {
+                currentWeights = weights;
+                mergeJobsAndUpdateUI();
+            }
+
+
+
+        });
+
+
+
+
+
+
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private void mergeJobsAndUpdateUI(){
+
+        jobList.clear();
+
+        if(currentJob!= null){
+            jobList.add(currentJob);
+
+        }
+
+        if (jobOffers != null && !jobOffers.isEmpty()) {
+            jobList.addAll(jobOffers);
+        }
+
+
+        rankedjobs = JobRanker.getSortedRankedJobs(jobList, currentWeights);
+        Log.d("Listofjobfragment", "-> ranedjobs values are: "+ rankedjobs);
+        //must replace the data since the initial is null
+        adapter.replaceData(rankedjobs);
+
+        //update recyclerView
+        adapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onJobClicked(long jobId){
+        if (firstSelectedId == null) {
+            firstSelectedId = jobId;
+        } else if (firstSelectedId.equals(jobId)) {
+            firstSelectedId = null;
+        } else if (secondSelectedId == null) {
+            secondSelectedId = jobId;
+        } else if (secondSelectedId.equals(jobId)) {
+            secondSelectedId = null;
+        } else {
+            // both filled and a new one tapped: shift
+            firstSelectedId = secondSelectedId;
+            secondSelectedId = jobId;
+        }
+
+        pushSelectionToAdapter();
+
+        if (firstSelectedId != null && secondSelectedId != null && !firstSelectedId.equals(secondSelectedId)) {
+            ListofJobFragmentDirections.ActionListofJobFragmentToCompareTwoJobsFragment action =
+                    ListofJobFragmentDirections.actionListofJobFragmentToCompareTwoJobsFragment(
+                            firstSelectedId,
+                            secondSelectedId,
+                            "ListofJobFragment"
+                    );
+            NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
+
+        }
+    }
+
+    private void pushSelectionToAdapter() {
+        Set<Long> ids = new HashSet<>();
+        if (firstSelectedId != null)  ids.add(firstSelectedId);
+        if (secondSelectedId != null) ids.add(secondSelectedId);
+        adapter.setSelectedIds(ids);
+    }
+}
+
+
+
+
