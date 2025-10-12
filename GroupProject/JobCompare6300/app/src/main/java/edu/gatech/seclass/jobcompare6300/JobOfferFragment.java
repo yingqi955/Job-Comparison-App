@@ -91,7 +91,7 @@ public class JobOfferFragment extends Fragment {
         // Enabling/Disabling the compare button based on whether there is a current job and at least one job offer
         jo_compare_button.setEnabled(false);
 
-        jobViewModel.canCompare().observe(getViewLifecycleOwner(), enabled -> {
+        jobViewModel.canCompareFromJobOffers().observe(getViewLifecycleOwner(), enabled -> {
             jo_compare_button.setEnabled(Boolean.TRUE.equals(enabled));
         });
 

@@ -104,7 +104,7 @@ public class CompareTwoJobsFragment extends Fragment {
         });
 
         cmp_tbl_new_compare_button.setOnClickListener(view -> {
-            return; //TODO return to job list fragment
+            NavHostFragment.findNavController(this).popBackStack(R.id.listofJobFragment, false); // return to list of job fragment
         });
 
         return  v;

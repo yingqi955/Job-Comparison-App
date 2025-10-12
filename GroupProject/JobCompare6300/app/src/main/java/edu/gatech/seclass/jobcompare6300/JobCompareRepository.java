@@ -18,7 +18,8 @@ public class JobCompareRepository {
     private final LiveData<Weights> currentWeights;
     private final LiveData<AppState> liveAppState;
 
-    private final MediatorLiveData<Boolean> canCompare = new MediatorLiveData<>();
+    private final MediatorLiveData<Boolean> canCompareFromJobOffer = new MediatorLiveData<>();
+    private final MediatorLiveData<Boolean> canCompareFromMainMenu = new MediatorLiveData<>();
 
 
     public JobCompareRepository(Application application) {
@@ -32,10 +33,15 @@ public class JobCompareRepository {
         this.currentWeights = weightsDao.getWeights();
         this.liveAppState = appStateDao.getLive();
 
-        canCompare.setValue(false);
-        canCompare.addSource(currentJob, job -> updateCanCompare());
-        canCompare.addSource(jobOffers, jobs -> updateCanCompare());
-        canCompare.addSource(currentWeights, weights -> updateCanCompare());
+        canCompareFromJobOffer.setValue(false);
+        canCompareFromJobOffer.addSource(currentJob, job -> updateCanCompareFromJobOffer());
+        canCompareFromJobOffer.addSource(jobOffers, jobs -> updateCanCompareFromJobOffer());
+        canCompareFromJobOffer.addSource(currentWeights, weights -> updateCanCompareFromJobOffer());
+
+        canCompareFromMainMenu.setValue(false);
+        canCompareFromMainMenu.addSource(currentJob, job -> updateCanCompareFromMainMenu());
+        canCompareFromMainMenu.addSource(jobOffers, jobs -> updateCanCompareFromMainMenu());
+        canCompareFromMainMenu.addSource(currentWeights, weights -> updateCanCompareFromMainMenu());
 
 
         JobCompareRoomDatabase.databaseExecutorService.execute(() -> {
@@ -48,15 +54,30 @@ public class JobCompareRepository {
         });
     }
 
-    private void updateCanCompare() {
+    private void updateCanCompareFromJobOffer() {
         Job j = currentJob.getValue();
         List<Job> offers = jobOffers.getValue();
         Weights w = currentWeights.getValue();
 
         boolean enabled = (j != null) && (offers != null && !offers.isEmpty()) && (w != null);
-        Boolean prev = canCompare.getValue();
+        Boolean prev = canCompareFromJobOffer.getValue();
         if (prev == null || prev != enabled) {
-            canCompare.setValue(enabled);
+            canCompareFromJobOffer.setValue(enabled);
+        }
+    }
+
+    private void updateCanCompareFromMainMenu() {
+        Job cj = currentJob.getValue();
+        List<Job> offers = jobOffers.getValue();
+        Weights w = currentWeights.getValue();
+
+        boolean enabled = (
+                (cj == null && offers != null && offers.size() >= 2) || // when no current job and at least 2 offers
+                (cj != null && offers != null && !offers.isEmpty())     // when current job and at least 1 offer
+        ) && (w != null);
+        Boolean prev = canCompareFromMainMenu.getValue();
+        if (prev == null || prev != enabled) {
+            canCompareFromMainMenu.setValue(enabled);
         }
     }
 
@@ -68,7 +89,9 @@ public class JobCompareRepository {
     public LiveData<List<Job>> getJobOffers() { return jobOffers; }
     public LiveData<AppState> getLiveAppState() { return liveAppState; }
 
-    public LiveData<Boolean> canCompare() { return canCompare; }
+    public LiveData<Boolean> canCompareFromJobOffer() { return canCompareFromJobOffer; }
+
+    public LiveData<Boolean> canCompareFromMainMenu() { return canCompareFromMainMenu; }
 
     public LiveData<Job> getJobById(long id) { return jobDao.getJobById(id); }
 

@@ -29,8 +29,12 @@ public class JobViewModel extends AndroidViewModel {
         return repository.getJobOffers();
     }
 
-    public LiveData<Boolean> canCompare() {
-        return repository.canCompare();
+    public LiveData<Boolean> canCompareFromJobOffers() {
+        return repository.canCompareFromJobOffer();
+    }
+
+    public LiveData<Boolean> canCompareFromMainMenu() {
+        return repository.canCompareFromMainMenu();
     }
 
     public LiveData<Job> getJobById(long id) {
