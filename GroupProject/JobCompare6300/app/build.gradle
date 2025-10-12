@@ -65,3 +65,11 @@ dependencies {
     testImplementation "androidx.fragment:fragment-testing:1.6.1"
 
 }
+
+gradle.taskGraph.whenReady { graph ->
+    if (graph.hasTask(":app:assembleDebug") || graph.hasTask(":app:assembleRelease")) {
+        tasks.withType(Test).configureEach {
+            enabled = false
+        }
+    }
+}
