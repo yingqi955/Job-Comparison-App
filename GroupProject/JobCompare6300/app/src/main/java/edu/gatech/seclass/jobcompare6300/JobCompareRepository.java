@@ -1,6 +1,7 @@
 package edu.gatech.seclass.jobcompare6300;
 
 import android.app.Application;
+import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MediatorLiveData;
@@ -49,8 +50,7 @@ public class JobCompareRepository {
             appStateDao.insertIfMissing(s);
 
             Weights w = new Weights();
-            weightsDao.insert(w);
-
+            weightsDao.insertIfMissing(w);
         });
     }
 

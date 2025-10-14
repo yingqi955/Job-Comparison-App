@@ -17,6 +17,9 @@ public interface WeightsDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(Weights weights);
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    void insertIfMissing(Weights weights);
+
     @Delete
     void delete(Weights weights);
 
