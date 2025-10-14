@@ -49,7 +49,14 @@ dependencies {
     implementation libs.cardview
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
+
     androidTestImplementation libs.espresso.core
+
+    androidTestImplementation libs.junit.v115
+    androidTestImplementation libs.core.v150
+    androidTestImplementation libs.truth
+
+
     annotationProcessor libs.room.compiler
 
     //testing
