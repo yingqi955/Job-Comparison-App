@@ -18,124 +18,98 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_salary_weight_layout"
-                style="?attr/textInputOutlinedStyle"
+<!--            <com.google.android.material.textfield.TextInputLayout-->
+<!--                android:id="@+id/cw_salary_weight_layout"-->
+<!--                style="?attr/textInputOutlinedStyle"-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:hint="Salary Weight"-->
+<!--                app:layout_constraintTop_toTopOf="parent"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                app:layout_constraintEnd_toEndOf="parent">-->
+
+<!--                <com.google.android.material.textfield.TextInputEditText-->
+<!--                    android:id="@+id/cw_salary_weight_edittext"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:inputType="number"-->
+<!--                    android:imeOptions="actionNext"-->
+<!--                    android:maxLines="1" />-->
+<!--            </com.google.android.material.textfield.TextInputLayout>-->
+
+            <com.google.android.material.slider.Slider
+                android:id = "@+id/cw_salary_weight_slider"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="Salary Weight"
+                android:value = "5"
+                android:valueFrom = "0"
+                android:valueTo="9"
+                android:stepSize="1"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cw_salary_weight_edittext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:imeOptions="actionNext"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_bonus_weight_layout"
-                style="?attr/textInputOutlinedStyle"
+            <com.google.android.material.slider.Slider
+                android:id = "@+id/cw_bonus_weight_slider"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="Bonus Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_salary_weight_layout"
+                android:value = "5"
+                android:valueFrom = "0"
+                android:valueTo="9"
+                android:stepSize="1"
+                app:layout_constraintTop_toBottomOf="@+id/cw_salary_weight_slider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="12dp">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cw_bonus_weight_edittext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:imeOptions="actionNext"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_match401k_weight_layout"
-                style="?attr/textInputOutlinedStyle"
-                android:layout_width="match_parent"
+            <com.google.android.material.slider.Slider
+                android:id = "@+id/cw_match401k_weight_slider"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="401k Match Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_bonus_weight_layout"
+                android:value = "5"
+                android:valueFrom = "0"
+                android:valueTo="9"
+                android:stepSize="1"
+                app:layout_constraintTop_toBottomOf="@+id/cw_bonus_weight_slider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="12dp">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cw_match401k_weight_edittext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:imeOptions="actionNext"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_internet_stipend_weight_layout"
-                style="?attr/textInputOutlinedStyle"
-                android:layout_width="match_parent"
+            <com.google.android.material.slider.Slider
+                android:id = "@+id/cw_internet_stipend_weight_slider"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="Internet Stipend Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_match401k_weight_layout"
+                android:value = "5"
+                android:valueFrom = "0"
+                android:valueTo="9"
+                android:stepSize="1"
+                app:layout_constraintTop_toBottomOf="@+id/cw_match401k_weight_slider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="12dp">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cw_internet_stipend_weight_edittext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:imeOptions="actionNext"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_accident_insurance_weight_layout"
-                style="?attr/textInputOutlinedStyle"
-                android:layout_width="match_parent"
+            <com.google.android.material.slider.Slider
+                android:id = "@+id/cw_accident_insurance_weight_slider"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="Accident Insurance Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_internet_stipend_weight_layout"
+                android:value = "5"
+                android:valueFrom = "0"
+                android:valueTo="9"
+                android:stepSize="1"
+                app:layout_constraintTop_toBottomOf="@+id/cw_internet_stipend_weight_slider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="12dp">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cw_accident_insurance_weight_edittext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:imeOptions="actionNext"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cw_tuition_reimbursement_weight_layout"
-                style="?attr/textInputOutlinedStyle"
-                android:layout_width="match_parent"
+            <com.google.android.material.slider.Slider
+                android:id = "@+id/cw_tuition_reimbursement_weight_slider"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="Tuition Reimbursement Weight"
-                app:layout_constraintTop_toBottomOf="@id/cw_accident_insurance_weight_layout"
+                android:value = "5"
+                android:valueFrom = "0"
+                android:valueTo="9"
+                android:stepSize="1"
+                app:layout_constraintTop_toBottomOf="@+id/cw_accident_insurance_weight_slider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="12dp">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cw_tuition_reimbursement_weight_edittext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:imeOptions="actionDone"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
+
 
             <LinearLayout
                 android:id="@+id/cw_button_layout"
@@ -144,7 +118,7 @@
                 android:layout_marginTop="16dp"
                 android:orientation="horizontal"
                 android:gravity="end"
-                app:layout_constraintTop_toBottomOf="@id/cw_tuition_reimbursement_weight_layout"
+                app:layout_constraintTop_toBottomOf="@id/cw_tuition_reimbursement_weight_slider"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
