@@ -1,19 +1,17 @@
 package edu.gatech.seclass.jobcompare6300;
-//import edu.gatech.seclass.jobcompare6300.Job;
 
 import org.junit.Before;
 import org.junit.Test;
-//import org.junit.runner.RunWith;
-//import org.robolectric.Robolectric;
-//import org.robolectric.RobolectricTestRunner;
-//import org.robolectric.annotation.Config;
-//import android.widget.EditText;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+
 import static org.junit.Assert.*;
-//import android.widget.Button;
+
+@RunWith(JUnit4.class)
 public class JobRankerTest {
     Job job = new Job();
-    JobRanker jobRanker = new JobRanker();
     Weights weights = new Weights();
+
     @Before
     public void setUp(){
         //setting easily calculated values for verification
@@ -36,30 +34,27 @@ public class JobRankerTest {
         weights.accidentInsuranceWeight = 6;
         weights.tuitionReimbursementWeight = 7;
     }
+
     @Test
     public void adjustForCostOfLiving_validInputs_returnsCorrectValueSalary(){
         job.yearlySalary = 120000.;
         job.costOfLivingIndex = 90;
-        Double adjusted_salary = JobRanker.adjustForCostOfLiving(job.yearlySalary, job.costOfLivingIndex);
+        double adjusted_salary = JobRanker.adjustForCostOfLiving(job.yearlySalary, job.costOfLivingIndex);
         assertEquals(133333.33, adjusted_salary, .01);
-
-
     }
+
     @Test
     public void adjustForCostOfLiving_validInputs_returnsCorrectValueBonus(){
         job.yearlyBonus = 10000.;
         job.costOfLivingIndex = 175;
-        Double adjusted_bonus = JobRanker.adjustForCostOfLiving(job.yearlyBonus, job.costOfLivingIndex);
+        double adjusted_bonus = JobRanker.adjustForCostOfLiving(job.yearlyBonus, job.costOfLivingIndex);
         assertEquals(5714.29, adjusted_bonus, .01);
-
     }
-
 
     @Test
     public void getJobScore_validInputs_returnsCorrectScore(){
-        Double score = JobRanker.getJobScore(job, weights);
+        double score = JobRanker.getJobScore(job, weights);
         assertEquals(9469.696967, score,.01);
-
     }
 
     @Test
@@ -70,22 +65,10 @@ public class JobRankerTest {
         weights.internetStipendWeight = 0;
         weights.accidentInsuranceWeight = 0;
         weights.tuitionReimbursementWeight = 0;
-        Double score = JobRanker.getJobScore(job, weights);
+        double score = JobRanker.getJobScore(job, weights);
 
         assertEquals(17304.5454, score,.01);
 
         //calculated by hand the score when weights are all 1
-
     }
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -1,189 +1,145 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import static org.junit.Assert.*;
 
-import androidx.fragment.app.testing.FragmentScenario;
+import android.os.Looper;
 
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.test.core.app.ActivityScenario;
+
+import com.google.android.material.slider.Slider;
+
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
-import android.widget.EditText;
-import static org.junit.Assert.*;
-import android.widget.Button;
+import org.robolectric.annotation.LooperMode;
 
 
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34)
+@LooperMode(LooperMode.Mode.PAUSED)
 public class ComparisonWeightFragmentTest {
 
-    //all weights must be 0-9 inclusive
-    public static class FragmentTestActivity extends androidx.fragment.app.FragmentActivity {}
+    private ActivityScenario<MainActivity> scenario;
+    private ComparisonWeightFragment frag;
 
     @Before
-    public void setUp(){}
-    FragmentTestActivity activity = Robolectric.buildActivity(FragmentTestActivity.class).create().start().resume().get();
-    ComparisonWeightFragment fragment = new ComparisonWeightFragment();
+    public void setUp() {
+        scenario = ActivityScenario.launch(MainActivity.class);
+        scenario.moveToState(Lifecycle.State.RESUMED);
 
+        scenario.onActivity(activity -> {
+            NavHostFragment navHost = (NavHostFragment)
+                    activity.getSupportFragmentManager().findFragmentById(R.id.nav_host);
+            assertNotNull(navHost);
 
-    @Test
-    public void test_salaryWeight_int(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
+            NavController nav = navHost.getNavController();
+            nav.setGraph(R.navigation.nav_graph);
 
-        String input = "4";
-        int min = 0;
-        int max = 9;
-        EditText textView = fragment.getView().findViewById(R.id.cw_salary_weight_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must be within range 0-9", input_val >= min && input_val <=max);
+            try {
+                nav.navigate(R.id.comparisonWeightFragment);
+            } catch (IllegalArgumentException ignored) {
+                nav.navigate(R.id.action_mainMenuFragment_to_comparisonWeightFragment);
+            }
 
-        }catch(NumberFormatException e){
-            fail("Input must be an integer 0-9");
-        }}
+            activity.getSupportFragmentManager().executePendingTransactions();
+            navHost.getChildFragmentManager().executePendingTransactions();
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
 
+            Fragment cwf = navHost.getChildFragmentManager().getPrimaryNavigationFragment();
+            assertNotNull(cwf);
+            assertTrue(cwf instanceof ComparisonWeightFragment);
 
-    @Test
-    public void test_bonusWeight_int(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
+            frag = (ComparisonWeightFragment) cwf;
+        });
+    }
 
-        String input = "0";
-        int min = 0;
-        int max = 9;
-        EditText textView = fragment.getView().findViewById(R.id.cw_bonus_weight_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must be within range 0-9", input_val >= min && input_val <=max);
-
-        }catch(NumberFormatException e){
-            fail("Input must be an integer 0-9");
-        }}
-
-    @Test
-    public void test_match401kWeight_int(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        String input = "9";
-        int min = 0;
-        int max = 9;
-        EditText textView = fragment.getView().findViewById(R.id.cw_match401k_weight_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must be within range 0-9", input_val >= min && input_val <=max);
-
-        }catch(NumberFormatException e){
-            fail("Input must be an integer 0-9");
-        }}
-
-    @Test
-    public void test_internetStipendWeight_int(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        String input = "3";
-        int min = 0;
-        int max = 9;
-        EditText textView = fragment.getView().findViewById(R.id.cw_internet_stipend_weight_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must be within range 0-9", input_val >= min && input_val <=max);
-
-        }catch(NumberFormatException e){
-            fail("Input must be an integer 0-9");
-        }}
-
-    @Test
-    public void test_accidentInsuranceWeight_int(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        String input = "7";
-        int min = 0;
-        int max = 9;
-        EditText textView = fragment.getView().findViewById(R.id.cw_accident_insurance_weight_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must be within range 0-9", input_val >= min && input_val <=max);
-
-        }catch(NumberFormatException e){
-            fail("Input must be an integer 0-9");
-        }}
-
-    @Test
-    public void test_tuitionReimbursement_int(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        String input = "8";
-        int min = 0;
-        int max = 9;
-        EditText textView = fragment.getView().findViewById(R.id.cw_tuition_reimbursement_weight_edittext);
-        textView.setText(input);
-        try{
-            int input_val = Integer.parseInt(textView.getText().toString().trim());
-            assertTrue("Input must be within range 0-9", input_val >= min && input_val <=max);
-
-        }catch(NumberFormatException e){
-            fail("Input must be an integer 0-9");
-        }}
-
-    @Test
-    public void test_salaryWeight_negative(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        Button save = fragment.getView().findViewById(R.id.cw_save_button);
-
-        String input = "-4";
-        EditText textView = fragment.getView().findViewById(R.id.cw_salary_weight_edittext);
-        textView.setText(input);
-
-//        int input_val = Integer.parseInt(textView.getText().toString());
-        save.performClick();
-
-        assertEquals("Salary weight must be between 0 and 9", textView.getError().toString());
-
-
+    @After
+    public void tearDown() {
+        if (scenario != null) {
+            scenario.close();
         }
-
-    @Test
-    public void test_salaryWeight_largeNumber(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
-
-        Button save = fragment.getView().findViewById(R.id.cw_save_button);
-
-        String input = "57";
-        EditText textView = fragment.getView().findViewById(R.id.cw_salary_weight_edittext);
-        textView.setText(input);
-
-        save.performClick();
-
-        assertEquals("Salary weight must be between 0 and 9", textView.getError().toString());
-
-
+        frag = null;
     }
 
     @Test
-    public void test_salaryWeight_nonInteger(){
-        activity.getSupportFragmentManager().beginTransaction().add(fragment, null).commitNow();
+    public void test_salaryWeight_input(){
+        float input = 4.0f;
+        Slider slider = frag.requireView().findViewById(R.id.cw_salary_weight_slider);
+        slider.setValue(input);
 
-        EditText textView = fragment.getView().findViewById(R.id.cw_salary_weight_edittext);
-        Button save = fragment.getView().findViewById(R.id.cw_save_button);
+        assertEquals("Slider value should match the input", input, slider.getValue(), 0.001f);
 
-        String input = "Seven";
-        textView.setText(input);
-        save.performClick();
-        CharSequence error = textView.getError();
-        assertNotNull("Error is not set", error);
-        assertEquals("Must be an integer 0-9", error.toString());
-
-
+        assertTrue(slider.getValue() >= slider.getValueFrom());
+        assertTrue(slider.getValue() <= slider.getValueTo());
     }
 
+    @Test
+    public void test_bonusWeight_input(){
+        float input = 9.0f;
+        Slider slider = frag.requireView().findViewById(R.id.cw_bonus_weight_slider);
+        slider.setValue(input);
 
+        assertEquals("Slider value should match the input", input, slider.getValue(), 0.001f);
 
+        assertTrue(slider.getValue() >= slider.getValueFrom());
+        assertTrue(slider.getValue() <= slider.getValueTo());
+    }
+
+    @Test
+    public void test_match401kWeight_input(){
+        float input = 0.0f;
+        Slider slider = frag.requireView().findViewById(R.id.cw_match401k_weight_slider);
+        slider.setValue(input);
+
+        assertEquals("Slider value should match the input", input, slider.getValue(), 0.001f);
+
+        assertTrue(slider.getValue() >= slider.getValueFrom());
+        assertTrue(slider.getValue() <= slider.getValueTo());
+    }
+
+    @Test
+    public void test_internetStipendWeight_input(){
+        float input = 1.0f;
+        Slider slider = frag.requireView().findViewById(R.id.cw_internet_stipend_weight_slider);
+        slider.setValue(input);
+
+        assertEquals("Slider value should match the input", input, slider.getValue(), 0.001f);
+
+        assertTrue(slider.getValue() >= slider.getValueFrom());
+        assertTrue(slider.getValue() <= slider.getValueTo());
+    }
+
+    @Test
+    public void test_accidentInsuranceWeight_input(){
+        float input = 2.0f;
+        Slider slider = frag.requireView().findViewById(R.id.cw_accident_insurance_weight_slider);
+        slider.setValue(input);
+
+        assertEquals("Slider value should match the input", input, slider.getValue(), 0.001f);
+
+        assertTrue(slider.getValue() >= slider.getValueFrom());
+        assertTrue(slider.getValue() <= slider.getValueTo());
+    }
+
+    @Test
+    public void test_tuitionReimbursementWeight_input(){
+        float input = 6.0f;
+        Slider slider = frag.requireView().findViewById(R.id.cw_tuition_reimbursement_weight_slider);
+        slider.setValue(input);
+
+        assertEquals("Slider value should match the input", input, slider.getValue(), 0.001f);
+
+        assertTrue(slider.getValue() >= slider.getValueFrom());
+        assertTrue(slider.getValue() <= slider.getValueTo());
+    }
 }
 
