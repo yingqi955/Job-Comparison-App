@@ -47,37 +47,24 @@ dependencies {
     implementation libs.navigation.ui
     implementation libs.room.runtime
     implementation libs.cardview
-    testImplementation libs.junit
-    androidTestImplementation libs.ext.junit
-
-    androidTestImplementation libs.espresso.core
-
-    androidTestImplementation libs.junit.v115
-    androidTestImplementation libs.core.v150
-    androidTestImplementation libs.truth
-
 
     annotationProcessor libs.room.compiler
 
     //testing
-    // Unit test (Robolectric + helpers)
-//    testImplementation "junit:junit:4.13.2"
-//    testImplementation libs.robolectric                      // Robolectric runner
-    testImplementation libs.core                               // ActivityScenario / test helpers
-//    testImplementation libs.fragment.testing               // launchFragmentInContainer & testing helpers
-    testImplementation libs.core.testing                  // InstantTaskExecutorRule / LiveData test helpers
-    testImplementation libs.mockito.core                        // Mockito for Java
-    testImplementation libs.mockito.inline
-    testImplementation "androidx.fragment:fragment-testing:1.6.1"
-    testImplementation "org.robolectric:robolectric:4.11.1"
-    testImplementation "androidx.fragment:fragment-testing:1.6.1"
+    testImplementation libs.junit
+    testImplementation libs.core
+    testImplementation libs.robolectric
 
 }
 
 gradle.taskGraph.whenReady { graph ->
     if (graph.hasTask(":app:assembleDebug") || graph.hasTask(":app:assembleRelease")) {
         tasks.withType(Test).configureEach {
-            enabled = false
+            enabled = true
         }
     }
+}
+
+tasks.withType(Test).configureEach {
+    testLogging { events "passed", "failed", "skipped" }
 }
