@@ -22,7 +22,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobClickListener  {
     private JobViewModel jobViewModel;
@@ -43,6 +43,8 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
 
     private Long firstSelectedId = null;
     private Long secondSelectedId = null;
+
+    private ExtendedFloatingActionButton compareFab;
 
     @Nullable
     @Override
@@ -68,6 +70,15 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         jobViewModel = new ViewModelProvider(requireActivity()).get(JobViewModel.class);
+
+        compareFab = view.findViewById(R.id.compare_fab);
+        compareFab.hide(); //initial state
+
+        compareFab.setOnClickListener(v -> {
+            var action = ListofJobFragmentDirections
+                    .actionListofJobFragmentToCompareTwoJobsFragment(firstSelectedId, secondSelectedId, "ListofJobFragment");
+            NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
+        });
 
         jobViewModel.getCurrentJob().observe(getViewLifecycleOwner(), new Observer<Job>() {
             @Override
@@ -153,16 +164,19 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
         }
 
         pushSelectionToAdapter();
+        updateCompareFab();
+    }
 
-        if (firstSelectedId != null && secondSelectedId != null && !firstSelectedId.equals(secondSelectedId)) {
-            Snackbar.make(requireView(), "Compare selected jobs?", Snackbar.LENGTH_LONG)
-                    .setAction("Compare", v -> {
-                        ListofJobFragmentDirections.ActionListofJobFragmentToCompareTwoJobsFragment action =
-                                ListofJobFragmentDirections.actionListofJobFragmentToCompareTwoJobsFragment(
-                                        firstSelectedId, secondSelectedId, "ListofJobFragment");
-                        NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
-                    })
-                    .show();
+    private void updateCompareFab() {
+        boolean twoSelected = (firstSelectedId != null && secondSelectedId != null
+                && !firstSelectedId.equals(secondSelectedId));
+
+        if (twoSelected) {
+            compareFab.setText("Compare");
+            compareFab.show();
+            compareFab.extend();
+        } else {
+            compareFab.hide(); // if user de-select the job.
         }
     }
 
