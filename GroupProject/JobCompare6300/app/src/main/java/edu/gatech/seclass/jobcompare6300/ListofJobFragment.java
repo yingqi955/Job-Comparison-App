@@ -22,6 +22,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.google.android.material.snackbar.Snackbar;
+
 public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobClickListener  {
     private JobViewModel jobViewModel;
 
@@ -153,14 +155,14 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
         pushSelectionToAdapter();
 
         if (firstSelectedId != null && secondSelectedId != null && !firstSelectedId.equals(secondSelectedId)) {
-            ListofJobFragmentDirections.ActionListofJobFragmentToCompareTwoJobsFragment action =
-                    ListofJobFragmentDirections.actionListofJobFragmentToCompareTwoJobsFragment(
-                            firstSelectedId,
-                            secondSelectedId,
-                            "ListofJobFragment"
-                    );
-            NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
-
+            Snackbar.make(requireView(), "Compare selected jobs?", Snackbar.LENGTH_LONG)
+                    .setAction("Compare", v -> {
+                        ListofJobFragmentDirections.ActionListofJobFragmentToCompareTwoJobsFragment action =
+                                ListofJobFragmentDirections.actionListofJobFragmentToCompareTwoJobsFragment(
+                                        firstSelectedId, secondSelectedId, "ListofJobFragment");
+                        NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
+                    })
+                    .show();
         }
     }
 

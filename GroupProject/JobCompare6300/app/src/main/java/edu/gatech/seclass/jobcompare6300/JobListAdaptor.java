@@ -10,7 +10,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.RecyclerView;
@@ -20,10 +19,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.color.MaterialColors;
+
 public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHolder> {
     private final List<RankedJob> jobList;
     private final Context context;
     private Long currentJobId;
+
+    private MaterialCardView cardView;
 
     public interface OnJobClickListener { void onJobClicked(long jobId); }
     private final Set<Long> selectedIds = new HashSet<>();
@@ -65,37 +69,50 @@ public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHo
         holder.jobTitle.setText(jobList.get(position).job.title);
         holder.jobCompany.setText(jobList.get(position).job.company);
 
-//        if (currentJobId != null && jobList.get(position).jobId.equals(currentJobId) ) {
-//
-//            holder.itemView.setBackgroundColor(
-//                    ContextCompat.getColor(context, android.R.color.holo_green_light));
-//        } else {
-//            holder.itemView.setBackgroundColor(
-//                    ContextCompat.getColor(context, android.R.color.transparent));
-//        }
-
 
         boolean isCurrent = currentJobId != null && currentJobId.equals(jobList.get(position).job.jobId);
         boolean isSelected = selectedIds.contains(jobList.get(position).job.jobId);
 
-        holder.cardView.setCardBackgroundColor(
-                isCurrent ? Color.parseColor("#008000")   // highlight
-                        : Color.parseColor("#BA8347")   // normal
-        );
+        int primary            = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorOnPrimary);
+        int primaryContainer   = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorPrimaryContainer);
+        int onPrimaryContainer = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorOnPrimaryContainer);
+        int surface            = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorSurface);
+        int outline            = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorOutline);
+        int onSurface          = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorOnSurface);
+        int onSurfaceVariant   = MaterialColors.getColor(holder.cardView, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        holder.cardView.setCheckable(true);
 
-        holder.cardView.setOnClickListener(new View.OnClickListener(){
+        if(isCurrent){
+            String currentString = jobList.get(position).job.title + " (Current)";
+            holder.jobTitle.setText(currentString);
+            holder.cardView.setCardBackgroundColor(primaryContainer);
+            holder.cardView.setStrokeColor(primary);
+            holder.cardView.setStrokeWidth(2);               // highlight border
+            holder.cardView.setClickable(true);              // for ripple
+            holder.cardView.setOutlineSpotShadowColor(outline);
+            holder.jobTitle.setTextColor(onPrimaryContainer);
+            holder.jobCompany.setTextColor(onPrimaryContainer);
+            holder.cardView.setChecked(isSelected);
+            holder.cardView.animate().scaleX(1.02f).scaleY(1.02f).setDuration(120).start();
+        }else {
+            holder.cardView.setCardBackgroundColor(primaryContainer);
+            holder.cardView.setStrokeColor(primary);
+            holder.cardView.setStrokeWidth(2);
+            holder.jobTitle.setTextColor(onSurface);
+            holder.jobCompany.setTextColor(onSurfaceVariant);
+            holder.cardView.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
+            holder.cardView.setChecked(isSelected);
+        }
 
-            @Override
-            public void onClick(View view) {
-
-                int pos = holder.getBindingAdapterPosition();
-                if (pos == RecyclerView.NO_POSITION) return;
-                if (clickListener != null) clickListener.onJobClicked(jobList.get(pos).job.jobId);
-                Toast.makeText(context, "Job Selected: "+ jobList.get(pos).job.title, Toast.LENGTH_SHORT).show();
-
-            }
-
-
+        holder.cardView.setOnClickListener(v -> {
+            int pos = holder.getBindingAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION) return;
+            if (clickListener != null) clickListener.onJobClicked(jobList.get(pos).job.jobId);
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+            // Optional: small press animation
+            v.animate().scaleX(0.98f).scaleY(0.98f).setDuration(80).withEndAction(
+                    () -> v.animate().scaleX(1f).scaleY(1f).setDuration(80).start()
+            ).start();
         });
     }
 
@@ -108,7 +125,7 @@ public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHo
 
     public static class MyViewHolder extends RecyclerView.ViewHolder {
         TextView jobTitle, jobCompany;
-        CardView cardView;
+        MaterialCardView cardView;
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
 
