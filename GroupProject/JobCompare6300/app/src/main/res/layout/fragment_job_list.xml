@@ -19,18 +19,15 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/job_list"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="1dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="100dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 
     </androidx.core.widget.NestedScrollView>
 
@@ -38,9 +35,13 @@
         android:id="@+id/compare_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Compare"
+        android:text="Compare Selected Jobs"
         android:layout_margin="16dp"
         android:visibility="gone"
         android:layout_gravity="bottom|end"
+        app:elevation="8dp"
+        app:pressedTranslationZ="12dp"
+        app:backgroundTint="?attr/colorPrimary"
+        android:textColor="?attr/colorOnPrimary"
         app:layout_behavior="@string/hide_bottom_view_on_scroll_behavior" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
