@@ -14,6 +14,8 @@ robolectric = "4.16"
 roomRuntime = "2.8.1"
 roomCompiler = "2.8.1"
 cardview = "1.0.0"
+mockitoCore = "5.18.0"
+mockitoInline = "5.2.0"
 
 [libraries]
 core = { module = "androidx.test:core", version.ref = "core" }
@@ -31,6 +33,8 @@ robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectr
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "roomRuntime" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomCompiler" }
 cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockitoCore" }
+mockito-inline = { group = "org.mockito", name = "mockito-inline", version.ref = "mockitoInline" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
