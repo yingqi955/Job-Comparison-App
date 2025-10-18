@@ -98,6 +98,7 @@ public class JobOfferFragment extends Fragment {
 
         // Adding Add Job Offer button functionality
         jo_add_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             if(isAddMode) {
                 if (!validateFormFields()) {
                     Toast.makeText(requireContext(), "Please enter correct information", Toast.LENGTH_SHORT).show();
@@ -134,12 +135,14 @@ public class JobOfferFragment extends Fragment {
 
         // Adding Cancel button functionality
         jo_cancel_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
             NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false);
         });
 
         // Adding Compare button functionality
         jo_compare_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Long currentJobId = latestCurrentJobId;
             Long lastSavedOfferId = latestLastSavedOfferId;
             if(currentJobId != null && lastSavedOfferId != null) {

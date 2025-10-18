@@ -93,6 +93,7 @@ public class CurrentJobFragment extends Fragment {
 
         // Adding save button functionality
         cj_save_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             if(!validateFormFields()) {
                 Toast.makeText(requireContext(), "Please enter correct information", Toast.LENGTH_SHORT).show();
                 return;
@@ -120,6 +121,7 @@ public class CurrentJobFragment extends Fragment {
 
         // Adding cancel button functionality
         cj_cancel_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
             NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false);
         });

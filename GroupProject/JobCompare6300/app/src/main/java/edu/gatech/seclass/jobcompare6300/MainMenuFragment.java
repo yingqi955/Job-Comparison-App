@@ -47,18 +47,22 @@ public class MainMenuFragment extends Fragment {
         mm_compare_jobs_button = view.findViewById(R.id.mm_compare_jobs_button);
 
         mm_current_job_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_currentJobFragment);
         });
 
         mm_comparison_weights_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_comparisonWeightFragment);
         });
 
         mm_job_offer_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_jobOfferFragment);
         });
 
         mm_compare_jobs_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Navigation.findNavController(v).navigate(R.id.action_mainMenuFragment_to_listofJobFragment);
         });
 

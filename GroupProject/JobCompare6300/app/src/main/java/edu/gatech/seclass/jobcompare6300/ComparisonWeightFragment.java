@@ -2,6 +2,7 @@ package edu.gatech.seclass.jobcompare6300;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
@@ -52,6 +53,13 @@ public class ComparisonWeightFragment extends Fragment {
         cw_accident_insurance_weight_slide = view.findViewById(R.id.cw_accident_insurance_weight_slider);
         cw_tuition_reimbursement_weight_slide = view.findViewById(R.id.cw_tuition_reimbursement_weight_slider);
 
+        setSliderHapticFeedback(cw_salary_weight_slide);
+        setSliderHapticFeedback(cw_bonus_weight_slide);
+        setSliderHapticFeedback(cw_match401k_weight_slide);
+        setSliderHapticFeedback(cw_internet_stipend_weight_slide);
+        setSliderHapticFeedback(cw_accident_insurance_weight_slide);
+        setSliderHapticFeedback(cw_tuition_reimbursement_weight_slide);
+
         cw_cancel_button = view.findViewById(R.id.cw_cancel_button);
         cw_save_button = view.findViewById(R.id.cw_save_button);
 
@@ -74,6 +82,7 @@ public class ComparisonWeightFragment extends Fragment {
 
         // cancel button functionality
         cw_cancel_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Toast.makeText(requireContext(), "Cancelled", Toast.LENGTH_SHORT).show();
             NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
         });
@@ -81,6 +90,7 @@ public class ComparisonWeightFragment extends Fragment {
 
         //save button functionality
         cw_save_button.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             Weights weights = new Weights();
             weights.yearlySalaryWeight = Math.round(cw_salary_weight_slide.getValue());
             weights.yearlyBonusWeight = Math.round(cw_bonus_weight_slide.getValue());
@@ -96,5 +106,25 @@ public class ComparisonWeightFragment extends Fragment {
         });
 
         return view;
+    }
+
+    private void setSliderHapticFeedback(Slider slider) {
+        slider.addOnChangeListener((slider1, value, fromUser) -> {
+            if (fromUser) {
+                slider1.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+            }
+        });
+
+        slider.addOnSliderTouchListener(new Slider.OnSliderTouchListener() {
+            @Override
+            public void onStartTrackingTouch(@NonNull Slider slider) {
+                slider.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+            }
+
+            @Override
+            public void onStopTrackingTouch(@NonNull Slider slider) {
+                slider.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+            }
+        });
     }
 }
