@@ -12,16 +12,32 @@
         tools:layout="@layout/fragment_main_menu" >
         <action
             android:id="@+id/action_mainMenuFragment_to_currentJobFragment"
-            app:destination="@id/currentJobFragment" />
+            app:destination="@id/currentJobFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
         <action
             android:id="@+id/action_mainMenuFragment_to_jobOfferFragment"
-            app:destination="@id/jobOfferFragment" />
+            app:destination="@id/jobOfferFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
         <action
             android:id="@+id/action_mainMenuFragment_to_comparisonWeightFragment"
-            app:destination="@id/comparisonWeightFragment" />
+            app:destination="@id/comparisonWeightFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
         <action
             android:id="@+id/action_mainMenuFragment_to_listofJobFragment"
-            app:destination="@id/listofJobFragment" />
+            app:destination="@id/listofJobFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
 
     </fragment>
 
@@ -32,7 +48,11 @@
         tools:layout="@layout/fragment_job_list" >
         <action
             android:id="@+id/action_listofJobFragment_to_compareTwoJobsFragment"
-            app:destination="@id/compareTwoJobsFragment" />
+            app:destination="@id/compareTwoJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
     </fragment>
     <fragment
         android:id="@+id/currentJobFragment"
@@ -46,7 +66,11 @@
         tools:layout="@layout/fragment_job_offer" >
         <action
             android:id="@+id/action_jobOfferFragment_to_compareTwoJobsFragment"
-            app:destination="@id/compareTwoJobsFragment" />
+            app:destination="@id/compareTwoJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
     </fragment>
     <fragment
         android:id="@+id/compareTwoJobsFragment"
