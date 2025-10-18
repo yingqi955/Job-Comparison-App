@@ -1,4 +1,5 @@
 package edu.gatech.seclass.jobcompare6300;
+
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,11 +10,9 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,6 +20,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobClickListener  {
     private JobViewModel jobViewModel;
@@ -41,6 +42,8 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
 
     private Long firstSelectedId = null;
     private Long secondSelectedId = null;
+
+    private ExtendedFloatingActionButton compareFab;
 
     @Nullable
     @Override
@@ -65,7 +68,21 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
+        RecyclerView.ItemAnimator ia = recyclerView.getItemAnimator();
+        if (ia instanceof androidx.recyclerview.widget.SimpleItemAnimator) {
+            ((androidx.recyclerview.widget.SimpleItemAnimator) ia).setSupportsChangeAnimations(false);
+        }
+
         jobViewModel = new ViewModelProvider(requireActivity()).get(JobViewModel.class);
+
+        compareFab = view.findViewById(R.id.compare_fab);
+        compareFab.hide(); //initial state
+
+        compareFab.setOnClickListener(v -> {
+            var action = ListofJobFragmentDirections
+                    .actionListofJobFragmentToCompareTwoJobsFragment(firstSelectedId, secondSelectedId, "ListofJobFragment");
+            NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
+        });
 
         jobViewModel.getCurrentJob().observe(getViewLifecycleOwner(), new Observer<Job>() {
             @Override
@@ -98,16 +115,7 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
                 currentWeights = weights;
                 mergeJobsAndUpdateUI();
             }
-
-
-
         });
-
-
-
-
-
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -117,50 +125,53 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
 
         if(currentJob!= null){
             jobList.add(currentJob);
-
         }
 
         if (jobOffers != null && !jobOffers.isEmpty()) {
             jobList.addAll(jobOffers);
         }
 
-
         rankedjobs = JobRanker.getSortedRankedJobs(jobList, currentWeights);
         Log.d("Listofjobfragment", "-> ranedjobs values are: "+ rankedjobs);
         //must replace the data since the initial is null
         adapter.replaceData(rankedjobs);
-
-        //update recyclerView
-        adapter.notifyDataSetChanged();
     }
 
     @Override
-    public void onJobClicked(long jobId){
-        if (firstSelectedId == null) {
-            firstSelectedId = jobId;
-        } else if (firstSelectedId.equals(jobId)) {
-            firstSelectedId = null;
-        } else if (secondSelectedId == null) {
-            secondSelectedId = jobId;
-        } else if (secondSelectedId.equals(jobId)) {
+    public void onJobClicked(long jobId) {
+        // Deselect if it's already selected
+        if (firstSelectedId != null && firstSelectedId.equals(jobId)) {
+            // Remove first; shift second up (if any)
+            firstSelectedId = secondSelectedId;
             secondSelectedId = null;
+        } else if (secondSelectedId != null && secondSelectedId.equals(jobId)) {
+            // Remove second
+            secondSelectedId = null;
+        } else if (firstSelectedId == null) {
+            // Pick first
+            firstSelectedId = jobId;
+        } else if (secondSelectedId == null) {
+            // Pick second
+            secondSelectedId = jobId;
         } else {
-            // both filled and a new one tapped: shift
+            // Both filled and a new one tapped: shift
             firstSelectedId = secondSelectedId;
             secondSelectedId = jobId;
         }
 
         pushSelectionToAdapter();
+        updateCompareFab();
+    }
 
-        if (firstSelectedId != null && secondSelectedId != null && !firstSelectedId.equals(secondSelectedId)) {
-            ListofJobFragmentDirections.ActionListofJobFragmentToCompareTwoJobsFragment action =
-                    ListofJobFragmentDirections.actionListofJobFragmentToCompareTwoJobsFragment(
-                            firstSelectedId,
-                            secondSelectedId,
-                            "ListofJobFragment"
-                    );
-            NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);
+    private void updateCompareFab() {
+        boolean twoSelected = (firstSelectedId != null && secondSelectedId != null
+                && !firstSelectedId.equals(secondSelectedId));
 
+        if (twoSelected) {
+            compareFab.show();
+            compareFab.extend();
+        } else {
+            compareFab.hide(); // if user de-select the job.
         }
     }
 
