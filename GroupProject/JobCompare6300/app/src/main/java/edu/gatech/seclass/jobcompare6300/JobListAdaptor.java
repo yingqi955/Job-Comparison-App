@@ -1,17 +1,13 @@
 package edu.gatech.seclass.jobcompare6300;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Collection;
@@ -27,13 +23,12 @@ public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHo
     private final Context context;
     private Long currentJobId;
 
-    private MaterialCardView cardView;
-
     public interface OnJobClickListener { void onJobClicked(long jobId); }
     private final Set<Long> selectedIds = new HashSet<>();
     private OnJobClickListener clickListener;
 
     public JobListAdaptor( Context context, List<RankedJob> jobList ){
+        setHasStableIds(true);
         this.context = context;
         this.jobList = jobList;
 
@@ -66,6 +61,10 @@ public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHo
 
     @Override
     public void onBindViewHolder(@NonNull JobListAdaptor.MyViewHolder holder, int position) {
+        holder.cardView.animate().cancel();
+        holder.cardView.setScaleX(1f);
+        holder.cardView.setScaleY(1f);
+
         holder.jobTitle.setText(jobList.get(position).job.title);
         holder.jobCompany.setText(jobList.get(position).job.company);
 
@@ -93,26 +92,38 @@ public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHo
             holder.jobTitle.setTextColor(onPrimaryContainer);
             holder.jobCompany.setTextColor(onPrimaryContainer);
             holder.cardView.setChecked(isSelected);
-            holder.cardView.animate().scaleX(1.02f).scaleY(1.02f).setDuration(120).start();
         }else {
             holder.cardView.setCardBackgroundColor(primaryContainer);
             holder.cardView.setStrokeColor(primary);
             holder.cardView.setStrokeWidth(2);
             holder.jobTitle.setTextColor(onSurface);
             holder.jobCompany.setTextColor(onSurfaceVariant);
-            holder.cardView.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
             holder.cardView.setChecked(isSelected);
         }
 
         holder.cardView.setOnClickListener(v -> {
-            int pos = holder.getBindingAdapterPosition();
+            int pos = holder.getAbsoluteAdapterPosition();
             if (pos == RecyclerView.NO_POSITION) return;
-            if (clickListener != null) clickListener.onJobClicked(jobList.get(pos).job.jobId);
+            final long jobId = jobList.get(pos).job.jobId;
+
+            // Haptic first
             v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
-            // Optional: small press animation
-            v.animate().scaleX(0.98f).scaleY(0.98f).setDuration(80).withEndAction(
-                    () -> v.animate().scaleX(1f).scaleY(1f).setDuration(80).start()
-            ).start();
+
+            holder.cardView.animate()
+                    .scaleX(0.97f)
+                    .scaleY(0.97f)
+                    .setDuration(80)
+                    .withEndAction(() -> {
+                        holder.cardView.animate()
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(100)
+                                .withEndAction(() -> {
+                                    if (clickListener != null) clickListener.onJobClicked(jobId);
+                                })
+                                .start();
+                    })
+                    .start();
         });
     }
 
@@ -122,7 +133,10 @@ public class JobListAdaptor extends RecyclerView.Adapter<JobListAdaptor.MyViewHo
         return jobList.size();
     }
 
-
+    @Override
+    public long getItemId(int position) {
+        return jobList.get(position).job.jobId;
+    }
     public static class MyViewHolder extends RecyclerView.ViewHolder {
         TextView jobTitle, jobCompany;
         MaterialCardView cardView;
