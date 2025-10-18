@@ -79,6 +79,7 @@ public class ListofJobFragment extends Fragment implements JobListAdaptor.OnJobC
         compareFab.hide(); //initial state
 
         compareFab.setOnClickListener(v -> {
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             var action = ListofJobFragmentDirections
                     .actionListofJobFragmentToCompareTwoJobsFragment(firstSelectedId, secondSelectedId, "ListofJobFragment");
             NavHostFragment.findNavController(ListofJobFragment.this).navigate(action);

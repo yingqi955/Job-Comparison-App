@@ -100,10 +100,12 @@ public class CompareTwoJobsFragment extends Fragment {
         cmp_tbl_new_compare_button = v.findViewById(R.id.cmp_tbl_new_compare_button);
 
         cmp_tbl_main_menu_button.setOnClickListener(view -> {
+            view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             NavHostFragment.findNavController(this).popBackStack(R.id.mainMenuFragment, false); // return to main menu
         });
 
         cmp_tbl_new_compare_button.setOnClickListener(view -> {
+            view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             NavHostFragment.findNavController(this).popBackStack(R.id.listofJobFragment, false); // return to list of job fragment
         });
 
