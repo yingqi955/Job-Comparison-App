@@ -1,0 +1,4 @@
+- Met with Janak and planned final testing steps
+- Unit testing
+- Implemented sliders on the weights fragment
+- Collaborated for push/pull requests
