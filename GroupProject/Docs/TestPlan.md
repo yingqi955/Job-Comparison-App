@@ -100,13 +100,12 @@ We will use a mix of:
 | TC-06 | Persistence between runs      | Verify data persistence between app restarts            | 1. Create job(s).<br>2. Force close the app or reboot the emulator.<br>3. Reopen app. | Previously created jobs still appear; no data loss. | It was the same data and information after closing and going back to the app or restarting the app | Pass | ![TC-06](screenshots/TC-06_Persistence.png) |
 | TC-07 | Compare two offers            | Verify comparison screen works correctly          | 1. Create at least two jobs (Current job and Job offer or Job offer and job offer).<br>2. Select both and click Compare. | Comparison view opens with side-by-side metrics and a recommended choice or score. | User is able to compare and values are displayed side by side. | Pass | ![TC-07](screenshots/TC-07_CompareTwoOffers.png) |
 | TC-08 | Calculation accuracy          | Verify scoring function correctness         | 1. Input known job values (see Test Data).<br>2. Run compare.<br>3. Manually calculate adjusted scores. | App computes score matching manual calculation. | The manual calculation matches the app’s Job Scores shown in the screenshot. | Pass | ![TC-08](screenshots/TC-08_CalculationAccuracy.png)  |
-| TC-9 | Adjust Comparison Weights     | Verify weight adjustment and persistence        | 1. Go to Main → “Comparison Settings”.<br>2. Set weights (0–9) for each attribute.<br>3. Tap Save.<br>4. Reopen settings. | Entered weights persist correctly and affect job ranking in comparisons. | Verified that adjusted comparison weights values are displayed when we reopen a tab.
- | Pass | ![TC-9_A](screenshots/TC-09_AdjComWeig_AfterChange.png), ![TC-9_A](screenshots/TC-09_AdjComWeig_BeforeChange.png) |
+| TC-9 | Adjust Comparison Weights     | Verify weight adjustment and persistence        | 1. Go to Main → “Comparison Settings”.<br>2. Set weights (0–9) for each attribute.<br>3. Tap Save.<br>4. Reopen settings. | Entered weights persist correctly and affect job ranking in comparisons. | Verified that adjusted comparison weights values are displayed when we reopen a tab. | Pass | ![TC-9_A](screenshots/TC-09_AdjComWeig_AfterChange.png), ![TC-9_A](screenshots/TC-09_AdjComWeig_BeforeChange.png) |
 | TC-10 | UI Responsiveness (Rotation) | Verify UI adapts across orientation changes | 1. Launch app. 2. Open Job List or Compare screen. 3. Rotate device from portrait → landscape → portrait. | UI adjusts correctly without overlap or cutoff. No crash. Data remains visible after rotation. | Working as Expected when we rotate device from portrait - landscape - portrait | Pass | ![TC-10 Landscape](screenshots/TC-10_Rotation_Landscape.png), ![TC-10 Portrait](screenshots/TC-10_Rotation_Portrait.png)|
 | TC-11 | UI Responsiveness (Screen Sizes) | Verify UI adapts across different emulator/device screen sizes | 1. Run the app on Pixel 6 (phone). 2. Run app on Pixel tablet. 3. Navigate to Job List and Compare screens. | UI layouts adjust proportionally (no cut-off, scaling issues, or misalignment). | verified that UI layouts adjust proportionally (no cut-off, scaling issues, or misalignment). | Pass | ![TC-11_Tablet](screenshots/TC-11_UI_Response_PixcelTablet.webp), ![TC-11_Tablet_A](screenshots/TC-11_UI_Response_PixcelTablet_A.webp), ![TC-11](screenshots/TC-11_UI_Response_Pixcel_6.png)|
 | TC-012 | Empty state                   | Verify proper handling when no data exists | 1. Fresh install / cleared app data.<br>2. Open app. | Shows "No job offers yet" message and Add button. No crash. | System works as expected | Pass | ![TC-12](screenshots/TC-12_EmptyState.png) |
-| TC-13 | Navigation & New Comparison | Verify "Go Back to Main Menu" and "New Comparison" buttons work correctly | 
-| 1. Launch app on Pixel 6. 2. Navigate to Job Comparison Results screen. 3. Tap **Go Back to Main Menu** → confirm return to main menu with no crash. 4. Navigate back to Job Comparison Results. 5. Tap **New Comparison** → confirm that the comparison form resets and allows selecting jobs again. | App returns to main menu correctly. New Comparison clears the previous selection and loads a fresh comparison screen. | System work as expected | Pass | ![TC-13](screenshots/TC-13_Navigation_NewComparison.png) |
+| TC-13 | Navigation & New Comparison | Verify "Go Back to Main Menu" and "New Comparison" buttons work correctly | 1. Launch app on Pixel 6. 2. Navigate to Job Comparison Results screen. 3. Tap **Go Back to Main Menu** → confirm return to main menu with no crash. 4. Navigate back to Job Comparison Results. 5. Tap **New Comparison** → confirm that the comparison form resets and allows selecting jobs again. | App returns to main menu correctly. New Comparison clears the previous selection and loads a fresh comparison screen. | System work as expected | Pass | ![TC-13](screenshots/TC-13_Navigation_NewComparison.png) |
+
 
 > Notes:
 
@@ -152,15 +151,23 @@ Job A used for 'Current Job' and Job B for 'Job Offer':
 - Accident Insurance: `20,000`
 - Tuition Reimbursement: `1000`
 
+**Expected Job Comparision**:
+Job 1 (Houston, COL 145):
+Adjusted Salary = 95,000 × 100 ÷ 145 = 65,517.24
+Adjusted Bonus = 10,000 × 100 ÷ 145 = 5,517.24
+Total (with benefits) ≈ 81,139.48, scaled = 13,694.83 ✅
+
+Job 2 (SLC, COL 89):
+Adjusted Salary = 104,000 × 100 ÷ 89 = 116,853.93
+Adjusted Bonus = 0
+Total (with benefits) ≈ 138,156.93,  scaled = 24,204.19 ✅
 
 
 ## 3 How to Run Tests and Progress
 
 - Unit: `./gradlew test`  (100% done)
 
-- UI: `./gradlew connectedAndroidTest` (100% done) 
-
-- Manual: Run APK on emulator/device. (100% done)
+- UI: Run Manually APK on emulator/device and test all functionality. (100% done)
 
 
 
