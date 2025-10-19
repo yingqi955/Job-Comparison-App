@@ -151,16 +151,20 @@ Job A used for 'Current Job' and Job B for 'Job Offer':
 - Accident Insurance: `20,000`
 - Tuition Reimbursement: `1000`
 
-**Expected Job Comparision**:
-Job 1 (Houston, COL 145):
-Adjusted Salary = 95,000 × 100 ÷ 145 = 65,517.24
-Adjusted Bonus = 10,000 × 100 ÷ 145 = 5,517.24
-Total (with benefits) ≈ 81,139.48, scaled = 13,694.83 ✅
+  
+### Expected Job Comparison
 
-Job 2 (SLC, COL 89):
-Adjusted Salary = 104,000 × 100 ÷ 89 = 116,853.93
-Adjusted Bonus = 0
-Total (with benefits) ≈ 138,156.93,  scaled = 24,204.19 ✅
+**Job 1 (Houston, COL 145):**  
+- Adjusted Salary = 95,000 × 100 ÷ 145 = **65,517.24**  
+- Adjusted Bonus = 10,000 × 100 ÷ 145 = **5,517.24**  
+- Total (with benefits) ≈ **81,139.48**  
+- Scaled = **13,694.83**   
+
+**Job 2 (SLC, COL 89):**  
+- Adjusted Salary = 104,000 × 100 ÷ 89 = **116,853.93**  
+- Adjusted Bonus = 0  
+- Total (with benefits) ≈ **138,156.93**  
+- Scaled = **24,204.19**  
 
 
 ## 3 How to Run Tests and Progress
